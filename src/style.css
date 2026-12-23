@@ -169,6 +169,7 @@ a:hover {
   align-items: center;
   gap: 0.8rem;
   font: 1.6rem/1 'Londrina Solid', 'Arial Narrow', sans-serif;
+  white-space: nowrap;
 }
 .mark {
   width: 3.9rem;
@@ -423,6 +424,13 @@ nav a {
 .scene {
   max-height: 92vh;
   overflow: hidden;
+}
+/* Shade under the town's name */
+.depth::after {
+  content: '';
+  position: absolute;
+  inset: 60% 0 0;
+  background: linear-gradient(#1b260000, #1b2600a6);
 }
 .depth {
   position: relative;
@@ -1661,7 +1669,7 @@ input:invalid {
     z-index: 1;
     top: calc(var(--s) * (0.07 - var(--cam)));
     left: calc(var(--s) * 0.3);
-    width: min(80vw, 34rem);
+    width: min(80vw, 37rem);
     margin: 0;
   }
   .live .climb-text h2 {
@@ -1669,7 +1677,7 @@ input:invalid {
     white-space: nowrap;
   }
   .live .climb-text p {
-    font-size: min(var(--s) * 0.032, 5.2vw);
+    font-size: min(var(--s) * 0.028, 5.2vw);
     line-height: 1.45;
   }
   .live .range {
@@ -1700,7 +1708,7 @@ input:invalid {
     font-size: 30px;
   }
   .live .place :is(path, text) {
-    transform: translateY(var(--above, -42px));
+    transform: translateY(var(--above, -58px));
   }
   .live .clouds {
     display: inline;

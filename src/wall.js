@@ -75,7 +75,7 @@ function measure() {
     right: width - (1200 - town) * scale,
     lift: s * parseFloat(getComputedStyle(stage).getPropertyValue('--cam')),
     offsets: titles.map((title) => title.parentElement.closest('section').offsetLeft + title.offsetLeft),
-    title: climb.querySelector('h2').offsetWidth + s * 0.42,
+    title: climb.querySelector('h2').scrollWidth + s * 0.42,
   }
   m.pan = m.end / PACE
   m.open = s * 0.95

@@ -38,47 +38,22 @@ for (const [size, viewport, path, stops] of [
   }
   await page.close()
 }
-// How photos load, old site against new, on a slow and an ordinary phone line.
-async function timing(label, url) {
-  for (const [line, kbps, latency] of [['slow4G', 1600, 150], ['4G', 9000, 60]]) {
-    for (const [size, viewport, scale] of [['phone', { width: 390, height: 844 }, 3], ['computer', { width: 1440, height: 900 }, 2]]) {
-      const context = await browser.newContext({ viewport, deviceScaleFactor: scale })
-      const page = await context.newPage()
-      let bytes = 0
-      const cdp = await context.newCDPSession(page)
-      await cdp.send('Network.enable')
-      cdp.on('Network.loadingFinished', (e) => { sizes.set(e.requestId, e.encodedDataLength) })
-      const sizes = new Map(); const kinds = new Map()
-      cdp.on('Network.responseReceived', (e) => kinds.set(e.requestId, [e.type, e.response.url]))
-      await cdp.send('Network.emulateNetworkConditions', { offline: false, latency, downloadThroughput: (kbps * 1000) / 8, uploadThroughput: 750000 / 8 })
-      await page.addInitScript(() => {
-        window.waits = {}
-        addEventListener('DOMContentLoaded', () => {
-          const io = new IntersectionObserver((es) => es.forEach((e) => {
-            if (!e.isIntersecting) return
-            io.unobserve(e.target)
-            const at = performance.now()
-            const name = (e.target.currentSrc || e.target.src).split('/').pop()
-            const done = () => { window.waits[name || e.target.src] = Math.round(performance.now() - at) }
-            e.target.complete && e.target.naturalWidth ? done() : e.target.addEventListener('load', done)
-          }))
-          document.querySelectorAll('img[src*="photos/"]').forEach((i) => io.observe(i))
-        })
-      })
-      await page.goto(url, { waitUntil: 'load' })
-      const hero = await page.evaluate(() => Math.round(performance.getEntriesByType('resource').find((r) => r.name.includes('schoolyard'))?.responseEnd))
-      await page.waitForTimeout(700)
-      const total = await page.evaluate(() => document.documentElement.scrollHeight)
-      for (let y = 0; y < total; y += viewport.height * 0.5) { await page.mouse.wheel(0, viewport.height * 0.5); await page.waitForTimeout(350) }
-      await page.waitForTimeout(3000)
-      for (const [id, [type]] of kinds) if (type === 'Image') bytes += sizes.get(id) ?? 0
-      console.log('LOAD', label, line, size, `first photo ${hero}ms`, `images ${Math.round(bytes / 1024)}KB`, JSON.stringify(await page.evaluate(() => window.waits)))
-      await context.close()
-    }
-  }
+for (const [size, viewport] of Object.entries({ computer: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } })) {
+  const context = await browser.newContext({ viewport, recordVideo: { dir: '/tmp/video', size: viewport } })
+  const page = await context.newPage()
+  await page.goto(site.url, { waitUntil: 'networkidle' })
+  await page.waitForTimeout(2600)
+  await page.evaluate(() => new Promise((done) => {
+    document.documentElement.style.scrollBehavior = 'auto'
+    const end = document.documentElement.scrollHeight - innerHeight
+    let y = 0; let last = performance.now(); const times = []
+    const go = (now) => { times.push(now - last); y += (now - last) * (size => size)(0.34); last = now; scrollTo(0, y); if (y < end) requestAnimationFrame(go); else { times.sort((a, b) => a - b); console.log('FPS'); window.p95 = times[Math.floor(times.length * 0.95)]; setTimeout(done, 1500) } }
+    requestAnimationFrame(go)
+  }))
+  console.log('SIZE frame p95 ms', size, await page.evaluate(() => window.p95))
+  await context.close()
+  say(`video-${size}`, readFileSync(await page.video().path()))
 }
-await timing('new', site.url)
-if (process.env.OLD) await timing('old', process.env.OLD)
 // The four waiting places, tried with other pictures.
 execSync(`python3 -c "
 import json,shutil
@@ -92,7 +67,7 @@ for (const [size, viewport, motion] of [['c', { width: 1440, height: 900 }, 'no-
   const page = await browser.newPage({ viewport, reducedMotion: motion })
   await page.goto(site.url, { waitUntil: 'networkidle' })
   if (motion === 'reduce') await page.locator('.pupils').scrollIntoViewIfNeeded()
-  else await page.evaluate(() => scrollTo({ top: document.querySelector('.pupils').offsetLeft / 1.6, behavior: 'instant' }))
+  else await page.evaluate(() => scrollTo({ top: (document.querySelector('.pupils').getBoundingClientRect().left - 200) / 1.6, behavior: 'instant' }))
   await page.waitForTimeout(2600)
   say(`y${size}`, await page.screenshot({ type: 'jpeg', quality: 45 }))
   await page.close()

@@ -36,7 +36,7 @@ function start(profile) {
     cancelAnimationFrame(frame)
     show(Number(slider.value))
   })
-  show(TOWN_KM)
+  show(Number(slider.value))
 
   // On the long wall, scrolling is what walks the way up.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('live')) return
