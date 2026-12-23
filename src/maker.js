@@ -45,7 +45,7 @@ function paper(isAnswers) {
     page.append(list)
     if (!isAnswers) {
       const box = make('div', 'bank')
-      const line = make('p', '', bank.join(', '))
+      const line = make('p', '', bank.map((word) => word.replaceAll(' ', '\u00a0')).join(', '))
       line.lang = answerIn
       box.append(make('h3', '', p.bank), line)
       page.append(box)

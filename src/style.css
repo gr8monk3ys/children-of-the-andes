@@ -30,6 +30,8 @@
   --ink: #14264f;
   --post: clamp(0.9rem, 2.2vw, 2rem);
   --side: clamp(1.25rem, 5vw, 5rem);
+  /* Height of the first screen's wall on wide screens. */
+  --h: clamp(28rem, 47vw, 47rem);
 }
 
 * {
@@ -174,7 +176,6 @@ nav a {
 /* The photographed wall runs on into a drawn one. The fractions below are
    measured on the right edge of the photo, so the two line up. */
 .hero {
-  --h: clamp(28rem, 50vw, 47rem);
   background: var(--blue);
 }
 .yard img {
@@ -225,20 +226,20 @@ nav a {
     width: auto;
     height: var(--h);
     max-width: none;
-    aspect-ratio: 1280 / 1027;
+    aspect-ratio: 1326 / 1027;
   }
   .drawn {
     border: 0;
-    padding-top: calc(var(--h) * 0.301);
+    padding-top: calc(var(--h) * 0.303);
     padding-left: calc(var(--h) * 0.05);
     background:
       linear-gradient(#1468ad, #1468ad) 0 calc(var(--h) * 0.271) / 100% calc(var(--h) * 0.424) no-repeat,
-      linear-gradient(#c6cee0, #cfd5e6 8%, #c2c8dc 27%, #dedad3 27%);
+      linear-gradient(#c6cee0, #cfd5e6 8%, #c2c8dc 27%, #bdb7ae 77%, #cfcac3 81%, #dedad3 90%);
   }
   .drawn .panel {
     display: grid;
     align-items: center;
-    height: calc(var(--h) * 0.394);
+    height: calc(var(--h) * 0.392);
     padding: 0 var(--post);
     container-type: size;
   }
@@ -262,6 +263,22 @@ nav a {
 }
 .lead p {
   max-width: 62rem;
+}
+@media (min-width: 80rem) {
+  /* The sentence stands on the drawn concrete, under the name. */
+  .lead {
+    display: grid;
+    align-items: center;
+    height: calc(var(--h) * 0.225);
+    margin-top: calc(var(--h) * -0.225);
+    margin-left: calc(var(--h) * 1326 / 1027);
+    padding: 0 var(--side) 0 calc(var(--h) * 0.05 + var(--post));
+  }
+  .lead p {
+    width: auto;
+    margin: 0;
+    font-size: clamp(1.25rem, 1.5vw, 1.75rem);
+  }
 }
 
 /* One long wall, a figure in every panel */
@@ -296,7 +313,7 @@ nav a {
   grid-column: 1 / -1;
 }
 .figure {
-  width: min(78%, 13rem);
+  width: min(84%, 14rem);
 }
 .disc {
   fill: var(--cream);
@@ -330,7 +347,7 @@ nav a {
 }
 @media (min-width: 75rem) {
   .taught {
-    grid-template-columns: 27% 1fr;
+    grid-template-columns: 25% 1fr;
   }
   .say {
     padding: 2.5rem var(--post) 2.5rem var(--side);
@@ -442,8 +459,7 @@ nav a {
   gap: 0 2.5rem;
 }
 .climb-read b {
-  display: inline-block;
-  min-width: 2.2em;
+  display: block;
   font: clamp(2.6rem, 5vw, 4rem) / 1.1 'Londrina Solid', 'Arial Narrow', sans-serif;
 }
 .climb-read .small {
@@ -589,6 +605,23 @@ input[type='range']::-moz-range-thumb {
 .write .panel {
   padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 4rem);
 }
+.sign {
+  display: none;
+}
+.sign .mark {
+  width: min(100%, 30rem);
+}
+@media (min-width: 56rem) {
+  .write:not(.missing) {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--post);
+  }
+  .sign {
+    display: grid;
+    place-items: center;
+  }
+}
 .write h2 {
   color: var(--night);
 }
@@ -598,6 +631,14 @@ input[type='range']::-moz-range-thumb {
 .missing .panel {
   display: grid;
   gap: 2.5rem;
+}
+@media (min-width: 56rem) {
+  .missing .panel {
+    grid-template-columns: 1fr 1fr;
+  }
+  .missing h1 {
+    grid-column: 1 / -1;
+  }
 }
 .missing h1 {
   color: var(--blue);
@@ -782,6 +823,8 @@ input:invalid {
 .sums li::before,
 .word-rows li::before {
   content: counter(n) '.';
+  flex: none;
+  width: 3.5cqw;
   color: #555;
   font-size: 2cqw;
   line-height: 1.9;
@@ -809,10 +852,12 @@ input:invalid {
 }
 .across .sum {
   display: flex;
+  align-items: start;
   gap: 1.5cqw;
 }
 .across .result {
   width: 14cqw;
+  height: 1.3em;
   border-bottom: 1.5px solid #000;
 }
 .word-rows {

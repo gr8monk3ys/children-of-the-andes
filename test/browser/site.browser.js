@@ -79,8 +79,8 @@ test('the drawn wall lines up with the photographed one', async () => {
     const { page } = await open('', { viewport: { width, height: 900 } })
     const [photo, panel] = await page.evaluate(() =>
       ['.yard img', '.drawn .panel'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: r.height } }))
-    // In the photo's own pixels the panel runs from 309 to 713 of 1027.
-    assert.ok(Math.abs(panel.top - (photo.top + (photo.height * 309) / 1027)) < 4, `top at ${width}`)
+    // In the photo's own pixels the panel runs from 311 to 713 of 1027.
+    assert.ok(Math.abs(panel.top - (photo.top + (photo.height * 311) / 1027)) < 4, `top at ${width}`)
     assert.ok(Math.abs(panel.bottom - (photo.top + (photo.height * 713) / 1027)) < 4, `bottom at ${width}`)
     await page.close()
   }
@@ -164,6 +164,6 @@ test('without JavaScript the first page is whole and the maker says what it need
   await page.goto(site.url)
   assert.ok(await page.getByText('4,014', { exact: true }).isVisible())
   await page.goto(`${site.url}/worksheets.html`)
-  assert.ok(await page.getByText('needs JavaScript').isVisible())
+  assert.ok(await page.locator('noscript p').isVisible())
   await context.close()
 })

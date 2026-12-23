@@ -91,10 +91,10 @@ function climb(t) {
 export function homePage(lang, site) {
   const copy = COPY[lang]
   const t = copy.home
-  const sample = mathSheet({ kind: 'add', level: 3, seed: 26 }).slice(0, 8)
+  const sample = mathSheet({ kind: 'add', level: 3, seed: 12 }).slice(0, 8)
   const main = `      <section class="hero">
         <div class="yard">
-          ${photo({ name: 'schoolyard', small: 760, width: 1280, height: 1027, alt: t.heroAlt, sizes: '(min-width: 56rem) 62vw, 100vw', eager: true })}
+          ${photo({ name: 'schoolyard', small: 760, width: 1326, height: 1027, alt: t.heroAlt, sizes: '(min-width: 56rem) 62vw, 100vw', eager: true })}
         </div>
         <div class="drawn">
           <div class="panel"><h1 lang="en"><span>Children of</span> <span>the Andes</span></h1></div>
@@ -158,6 +158,7 @@ ${climb({ ...t, lang })}
           <p>${t.write.text}</p>
           <a class="button" href="${FACEBOOK}">${t.write.action}</a>
         </div>
+        <div class="panel sign">${mark}</div>
       </section>`
   return layout({ page: 'home', t: copy, title: t.title, description: t.description, main, script: 'home.js', site })
 }
