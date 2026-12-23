@@ -176,7 +176,7 @@ a:hover {
 }
 nav {
   display: flex;
-  gap: 1.75rem;
+  gap: clamp(1.1rem, 1.9vw, 1.75rem);
   white-space: nowrap;
 }
 nav a {
@@ -1473,7 +1473,7 @@ input:invalid {
     line-height: 1;
     white-space: nowrap;
     transform: perspective(38rem) rotateX(26deg);
-    transform-origin: 0 100%;
+    transform-origin: 50% 100%;
   }
 
   /* 1. The yard */
@@ -1661,7 +1661,7 @@ input:invalid {
     left: -1px;
     width: calc(var(--s) * 0.42);
     height: calc(var(--ph) * 0.13);
-    background: #d6d2cb;
+    background: linear-gradient(#bdb7ae, #cfcac3 31%, #dedad3);
     clip-path: polygon(0 0, 30% 45%, 100% 100%, 0 100%);
   }
   .live .climb-text {

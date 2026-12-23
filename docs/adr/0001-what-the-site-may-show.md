@@ -16,4 +16,9 @@ whole or in part prohibited" without a licence. The site makes its own sheets in
 **The old trip.** The schedule printed private addresses, and the Apply link led to a form nobody here could
 check. The program's record ends in June 2021, so the site does not recruit.
 
+Their places are ready: `src/photos.json` lists them with `"cleared": false`. Once the families' or the
+program's yes is on record, set that photo to `true`, run `python3 scripts/photos.py`, and name it in the test
+that guards the list. It then hangs on the wall after the five subjects, in both languages, with its text already
+written. In the photo called `lesson` a volunteer's name tag can be read, so blur it first.
+
 `test/site.test.js` fails when a photo, an address or an apply or donate link comes back.

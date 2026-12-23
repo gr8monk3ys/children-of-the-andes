@@ -40,3 +40,17 @@ Pictures are on the wall, titles are painted on the ground, and he runs over the
 - No packages.
 - Photos with children's faces stay out (ADR 0001); their places on the wall exist and open with one word in
   `src/photos.json`.
+
+## What it came to
+
+Photos, measured in Chromium in CI with the network slowed down, whole page scrolled, old site against new:
+
+| | Old | New |
+|---|---|---|
+| Phone (3x screen), all photos | 696 KB | 333 KB |
+| Computer (2x screen), all photos | 696 KB | 449 KB |
+| First photo on slow 4G, phone | 1.9 s | 1.0 s |
+| First photo on slow 4G, computer | 2.3 s | 1.1 s |
+
+On an ordinary 4G line the first photo takes about 0.3 s, old or new. 95% of frames took 17 ms or less while
+scrolling the whole page, on the CI machine. Nobody has tried it on a real phone yet.

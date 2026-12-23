@@ -54,24 +54,6 @@ for (const [size, viewport] of Object.entries({ computer: { width: 1280, height:
   await context.close()
   say(`video-${size}`, readFileSync(await page.video().path()))
 }
-// The four waiting places, tried with other pictures.
-execSync(`python3 -c "
-import json,shutil
-p=json.load(open('src/photos.json'))
-for n in ('lookout','class','students','lesson'):
-  p[n].update(cleared=True,height=640,blur=p['alpacas']['blur'])
-  for w in (400,640):
-    for t in ('webp','avif'): shutil.copy(f'public/photos/alpacas-{w}.{t}',f'public/photos/{n}-{w}.{t}')
-json.dump(p,open('src/photos.json','w'))"; node build.js`)
-for (const [size, viewport, motion] of [['c', { width: 1440, height: 900 }, 'no-preference'], ['p', { width: 390, height: 844 }, 'no-preference'], ['r', { width: 1440, height: 900 }, 'reduce']]) {
-  const page = await browser.newPage({ viewport, reducedMotion: motion })
-  await page.goto(site.url, { waitUntil: 'networkidle' })
-  if (motion === 'reduce') await page.locator('.pupils').scrollIntoViewIfNeeded()
-  else await page.evaluate(() => scrollTo({ top: (document.querySelector('.pupils').getBoundingClientRect().left - 200) / 1.6, behavior: 'instant' }))
-  await page.waitForTimeout(2600)
-  say(`y${size}`, await page.screenshot({ type: 'jpeg', quality: 45 }))
-  await page.close()
-}
 for (const [name, path] of [['es-top', 'es.html']]) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
   await page.goto(`${site.url}/${path}`, { waitUntil: 'networkidle' })
