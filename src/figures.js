@@ -95,18 +95,14 @@ export const clouds = () => `<path class="clouds" d="M330 72h44a8 8 0 0 1 0 16h-
 export const player = () => `<svg class="player painted" viewBox="-80 -90 160 180" aria-hidden="true" focusable="false">${playerMarkup(KICK)}</svg>
           <svg class="kickball painted" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><circle r="9.5"/><path d="M-1.7-7a1.7 1.7 0 0 1 3.4 0v3.4a1.7 1.7 0 0 1-3.4 0z"/></svg>`
 
-/** His circle again, small, as the sign-off on the last wall. */
-export const home = () => `<svg class="landing painted" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-            <path class="disc" pathLength="1" d="M101 7C154 6 194 46 194 99c1 53-40 94-93 94C47 194 6 153 7 100 6 47 48 8 101 7z"/>
-            <g transform="translate(94 108) scale(1.32)">${playerMarkup(KICK)}</g>
-            <circle class="ball" cx="112" cy="158" r="15"/>
-          </svg>`
-
 /** The button on a video, painted like the wall's figures. */
 export const play = () => `<svg class="play painted" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
             <path class="disc" pathLength="1" d="M101 7C154 6 194 46 194 99c1 53-40 94-93 94C47 194 6 153 7 100 6 47 48 8 101 7z"/>
             <g class="paint"><path d="M80 57c-4-3-9 0-9 5l-1 76c0 5 5 8 9 5l64-38c4-3 4-8 0-11z"/></g>
           </svg>`
+
+/** Long clouds lit from below, across the last sky. */
+export const sunsetClouds = () => `<svg class="glow" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMin slice" focusable="false"><path fill="#a80c1e" d="M-20 58c90-22 150-10 214-20 88-14 142 6 204 4 40 0 70 10 96 18-90 8-150 2-220 10-110 12-190 0-294 10zM1010 40c70-20 150-8 210-18 80-12 160 2 240-6v40c-90 10-150 0-226 8-80 8-150 0-224-24z"/><path fill="#ff8a2a" d="M70 150c60-14 104-4 160-12 70-10 118 6 178 6-60 14-116 6-170 14-62 8-110 4-168-8zM1090 132c50-14 96-6 146-14 66-10 124 4 224-2v22c-80 8-130 0-190 8-70 8-124 2-180-14z"/><path fill="#ffc64d" d="M330 214c48-10 84-2 128-8 56-8 92 4 140 4-48 12-92 6-134 12-50 6-88 2-134-8zM1040 206c44-10 80-4 122-10 52-8 90 4 142 4-46 12-90 6-132 12-50 6-90 2-132-6z"/></svg>`
 
 /** The person who walks up from Lima. Their feet are at 0,0. */
 export const walker = () => `<g class="walker"><path class="pack" d="M-15-41h9v20h-9z"/><circle cx="2" cy="-52" r="7"/><path d="M-6-43H7l-2 24h-10z"/><path class="step" d="M0-20V-3"/><path class="step" d="M0-20V-3"/></g>`

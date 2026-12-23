@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { full, languages } from './addresses.js'
 import { HEIGHT, TOWN_KM, WIDTH, groundPath, heightAt, scales, trailPath } from './climb.js'
 import { CHANNEL, COPY, FACEBOOK, FILMS, NAME, PAGES, SOURCE, TOWN_MAP } from './content.js'
-import { calendar, clouds, condor, figure, home as lastCircle, play, player, walker } from './figures.js'
+import { calendar, clouds, condor, figure, play, player, sunsetClouds, walker } from './figures.js'
 import { LOGO_PATH } from './logo.js'
 import { SIGN, mathSheet } from './worksheet.js'
 
@@ -30,6 +30,13 @@ export const blurs = () =>
     .join('\n')
 
 const drawing = (name, width, height, more = '') => `<img${more} src="drawings/${name}" width="${width}" height="${height}" alt="" loading="lazy">`
+
+/** San Pedro de Cajas, drawn over the photo of the town. The sky and the sun behind it are in style.css. */
+function view() {
+  const set = (type) => [900, 1600, 2400].map((w) => `drawings/san-pedro-${w}.${type} ${w}w`).join(', ')
+  const sizes = '(min-width: 52rem) 100vw, 32rem'
+  return `<picture class="view"><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="drawings/san-pedro-1600.webp" srcset="${set('webp')}" sizes="${sizes}" width="2400" height="878" alt="" loading="lazy" decoding="async"></picture>`
+}
 
 /** Photos of students, in a row on the wall. Each shows up once photos.json says it is cleared. */
 export function pupils(t, photos = PHOTOS) {
@@ -81,7 +88,7 @@ function layout({ page, t, title, description, main, script, at: { site, teacher
     <main id="main">
 ${main}
     </main>
-    <footer>
+    <footer${page === 'home' ? ' class="earth"' : ''}>
       ${mark}
       <p>${t.town}<br>${t.credits} ${t.drawing} <a href="${SOURCE}">${t.source}</a></p>${teacher ? `\n      <p><a href="${teacher}/">${t.teacher}</a></p>` : ''}
     </footer>${script ? `\n    <script type="module" src="${script}"></script>` : ''}
@@ -211,19 +218,19 @@ ${climb({ ...t, lang })}
           <a href="https://www.youtube.com/watch?v=${id}" data-film="${id}" data-in="figure">${play()}<span class="skip-text">${t.films.play} </span><b>${year}</b> <span>${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} ${t.films.length}</span></a>
         </div>`).join('\n        ')}
       </section>
-      <section class="write" id="write" aria-labelledby="write-title">
-        <div class="panel">
+      <section class="flag" id="write" aria-labelledby="write-title">
+        <div class="center">
           <h2 id="write-title">${t.write.title}</h2>
           <p>${t.write.text}</p>
           <a class="button facebook" href="${FACEBOOK}">${drawing('facebook.webp', 96, 96)}${t.write.action}</a>
-          ${lastCircle()}
         </div>
-        <div class="panel peak" aria-hidden="true">
-          <span class="sun"></span>
-          ${drawing('san-pedro-far.svg', 1525, 474, ' class="far"')}
-          ${drawing('san-pedro-near.svg', 1525, 474, ' class="near"')}
-        </div>
-      </section>`
+        ${drawing('church.svg', 400, 380, ' class="church"')}
+      </section>
+      <div class="dusk" aria-hidden="true">
+        <span class="sun"></span>
+        ${sunsetClouds()}
+        ${view()}
+      </div>`
   return layout({ page: 'home', t: copy, title: t.title, description: t.description, main, script: 'home.js', at })
 }
 
@@ -259,7 +266,7 @@ export function missingPage() {
     t: COPY.en,
     title: `${COPY.en.missing.title}, ${NAME}`,
     description: COPY.en.missing.text,
-    main: `      <section class="write missing"><div class="panel"><h1>404</h1>${part(COPY.en)}${part(COPY.es)}</div></section>`,
+    main: `      <section class="missing"><div class="panel"><h1>404</h1>${part(COPY.en)}${part(COPY.es)}</div></section>`,
   })
   // Served at whatever address was asked for, so every link starts from the root.
   return html.replace(/\s*<a class="skip".*<\/a>/, '').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n    <base href="/">').replaceAll('href="#', 'href="index.html#')

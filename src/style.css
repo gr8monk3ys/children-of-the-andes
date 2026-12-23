@@ -27,6 +27,7 @@
   --coral: #d4647c;
   --cream: #e6d3ab;
   --red: #c8202c;
+  --flag: #d91023;
   --ink: #14264f;
   --post: clamp(0.9rem, 2.2vw, 2rem);
   --side: clamp(1.25rem, 5vw, 5rem);
@@ -781,7 +782,7 @@ input[type='range']::-moz-range-thumb {
 .films {
   display: grid;
   gap: var(--post);
-  padding: var(--post) var(--post) 0;
+  padding: var(--post);
   background: var(--blue);
 }
 .films .panel:first-child {
@@ -825,8 +826,12 @@ input[type='range']::-moz-range-thumb {
   scale: 1.06;
 }
 .play .disc {
-  fill: var(--cream);
-  stroke-width: 11;
+  fill: var(--flag);
+  stroke: var(--flag);
+  stroke-width: 4;
+}
+.play .paint {
+  fill: #fff;
 }
 .skip-text {
   position: absolute;
@@ -844,80 +849,119 @@ input[type='range']::-moz-range-thumb {
   }
 }
 
-/* Write to us: the end of the wall */
-.write {
-  padding: var(--post) var(--post) 0;
-  background: var(--blue);
+/* Write to us: where the wall ends, in the red, white and red of Peru's flag */
+.flag {
+  --band: clamp(1.1rem, 16vw, 20rem);
+  display: grid;
+  align-items: end;
+  padding: 0 calc(var(--band) + clamp(1.25rem, 4vw, 4rem));
+  background: linear-gradient(90deg, var(--flag) var(--band), #fff var(--band) calc(100% - var(--band)), var(--flag) calc(100% - var(--band)));
 }
-.write .panel {
-  position: relative;
-  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 4rem);
+.flag .center {
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
 }
-.landing {
-  display: block;
-  width: 4.5rem;
-  margin-top: 2rem;
-  overflow: visible;
+.flag h2 {
+  color: var(--flag);
 }
-.landing .disc {
-  fill: var(--cream);
-  stroke-width: 11;
+.church {
+  width: min(100%, 22rem);
+  justify-self: center;
 }
-.landing .ball {
-  fill: none;
-  stroke-width: 7;
-}
-@media (min-width: 40rem) {
-  .landing {
-    position: absolute;
-    width: 6rem;
-    right: clamp(1.25rem, 4vw, 4rem);
-    bottom: clamp(2.5rem, 6vw, 5.5rem);
+@media (min-width: 56rem) {
+  .flag {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
   }
-}
-/* The last panel of the wall: the town, drawn like the first version's drawing */
-.write .peak {
-  height: max(38vw, 15rem);
-  margin-top: var(--post);
-  padding: 0;
-  overflow: hidden;
-}
-.peak img {
-  position: absolute;
-  bottom: 0;
-  left: 40%;
-  width: max(100%, 48rem);
-  max-width: none;
-  translate: -40%;
-}
-.sun {
-  position: absolute;
-  bottom: 52%;
-  left: 62%;
-  width: max(15%, 7rem);
-  aspect-ratio: 1;
-  border: max(0.9vw, 0.4rem) solid var(--coral);
-  border-radius: 50%;
-  background: var(--cream);
+  .church {
+    width: min(100%, 27rem);
+    height: auto;
+    justify-self: end;
+  }
 }
 .facebook {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  background: #3b5998;
+  margin-top: 1.75rem;
+  background: var(--flag);
 }
+/* The white f of the logo, on the red of the button */
 .facebook img {
   width: 2.25rem;
+  filter: grayscale(1) contrast(5);
+  mix-blend-mode: screen;
 }
-.write h2 {
-  color: var(--night);
+
+/* The town at the end of the day. --view is the height of the drawing, and the sun sits on its ridge. */
+.dusk {
+  --view: max(36.6vw, 20rem);
+  --x: calc(73% - var(--view) * 0.437);
+  position: relative;
+  height: calc(var(--view) * 1.62);
+  overflow: hidden;
+  background: radial-gradient(
+    circle at var(--x) calc(100% - var(--view) * 0.93),
+    #ffe99a 0,
+    #ffc94a calc(var(--view) * 0.22),
+    #ff9a2b calc(var(--view) * 0.42),
+    #f0501f calc(var(--view) * 0.74),
+    var(--flag) calc(var(--view) * 1.1),
+    #a80c1e calc(var(--view) * 1.7)
+  );
 }
-.write .button {
-  margin-top: 1.75rem;
+.dusk::before,
+footer.earth::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: clamp(1.75rem, 3.4vw, 3rem);
+  background: url('drawings/weaving.svg') center / auto 100% repeat-x;
+}
+.view img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--view);
+  object-fit: cover;
+  object-position: 73% 100%;
+}
+.glow {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: calc(var(--view) * 0.62);
+}
+.sun {
+  position: absolute;
+  bottom: calc(var(--view) * 0.8);
+  left: var(--x);
+  width: calc(var(--view) * 0.28);
+  aspect-ratio: 1;
+  margin-left: calc(var(--view) * -0.14);
+  border-radius: 50%;
+  background: radial-gradient(#fff 30%, #fff8dc 55%, #ffe27a);
+  box-shadow:
+    0 0 calc(var(--view) * 0.06) calc(var(--view) * 0.02) #fff0b4,
+    0 0 calc(var(--view) * 0.26) calc(var(--view) * 0.1) rgb(255 208 92 / 0.75);
+}
+/* Its rays */
+.sun::before {
+  content: '';
+  position: absolute;
+  inset: -260%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(255 240 180 / 0.34) 0 5deg, transparent 8deg 15deg, rgb(255 240 180 / 0.2) 18deg 21deg, transparent 24deg 30deg);
+  mask: radial-gradient(#000 12%, transparent 68%);
+}
+.missing {
+  padding: var(--post);
+  background: var(--blue);
 }
 .missing .panel {
   display: grid;
   gap: 2.5rem;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 4rem);
 }
 @media (min-width: 56rem) {
   .missing .panel {
@@ -936,6 +980,12 @@ footer {
   background: #5f6060;
   color: #fff;
   font-size: 1rem;
+}
+/* On the first page the footer is the earth below the town. */
+footer.earth {
+  position: relative;
+  padding-top: calc(clamp(1.75rem, 3.4vw, 3rem) + 1.75rem);
+  background: #6d0a16;
 }
 footer :focus-visible {
   outline-color: #fff;
@@ -1341,21 +1391,17 @@ input:invalid {
       animation: depth linear both;
       animation-timeline: --town;
     }
-    .peak {
-      view-timeline: --peak;
+    .dusk {
+      view-timeline: --dusk;
     }
-    .peak .far,
-    .peak .near,
-    .sun {
-      animation: up-far linear both;
-      animation-timeline: --peak;
-      animation-range: entry 0% entry 100%;
+    .sun,
+    .view img {
+      animation: up-sun linear both;
+      animation-timeline: --dusk;
+      animation-range: entry 20% entry 100%;
     }
-    .peak .near {
-      animation-name: up-near;
-    }
-    .sun {
-      animation-name: up-sun;
+    .view img {
+      animation-name: up-view;
     }
   }
 }
@@ -1398,9 +1444,8 @@ input:invalid {
 @keyframes pencil { from { color: transparent; } }
 @keyframes drop { from { transform: translateY(-1.5rem) rotate(-1.2deg); } }
 @keyframes depth { to { transform: scale(1.12); } }
-@keyframes up-far { from { transform: translateY(14%); } }
-@keyframes up-near { from { transform: translateY(34%); } }
-@keyframes up-sun { from { transform: translateY(150%); } }
+@keyframes up-view { from { transform: translateY(16%); } }
+@keyframes up-sun { from { transform: translateY(130%); } }
 
 @media print {
   .on-sheets .top,
