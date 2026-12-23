@@ -17,7 +17,7 @@ for (const [size, viewport] of Object.entries({ c: { width: 1440, height: 900 },
   let i = 0
   const step = viewport.height * 0.36
   for (let y = 0; y <= total + step; y += step, i++) {
-    say(`${size}${String(i).padStart(2, '0')}`, await page.screenshot({ type: 'jpeg', quality: 45 }))
+    say(`${size}${String(i).padStart(2, '0')}`, await page.screenshot({ type: 'jpeg', quality: 80 }))
     for (let k = 0; k < 6; k++) { await page.mouse.wheel(0, step / 6); await page.waitForTimeout(40) }
     if (i % 3 === 2) await page.waitForTimeout(500)
   }

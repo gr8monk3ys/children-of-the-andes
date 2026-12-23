@@ -93,7 +93,7 @@ export const clouds = () => `<path class="clouds" d="M330 72h44a8 8 0 0 1 0 16h-
 
 /** The footballer who leaves his circle on the schoolyard wall, and his ball. wall.js moves them. */
 export const player = () => `<svg class="player painted" viewBox="-80 -90 160 180" aria-hidden="true" focusable="false">${playerMarkup(KICK)}</svg>
-          <svg class="kickball painted" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><circle r="9.5"/></svg>`
+          <svg class="kickball painted" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><circle r="9.5"/><path d="M-1.7-7a1.7 1.7 0 0 1 3.4 0v3.4a1.7 1.7 0 0 1-3.4 0z"/></svg>`
 
 /** The circle he ends in, on the last wall. */
 export const home = () => `<svg class="landing painted" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
