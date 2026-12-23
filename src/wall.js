@@ -159,7 +159,7 @@ function draw(scrolled) {
 
   // One condor, crossing the other way while he climbs.
   const flight = clamp((at - m.climb) / (m.end - m.climb))
-  condor.style.transform = `translate3d(${between(m.width * 1.1, -m.width * 0.25, ease(clamp((flight - 0.25) / 0.6)))}px, ${m.s * (0.2 + 0.07 * Math.sin(flight * 9))}px, 0) scaleY(${0.72 + 0.28 * Math.sin(flight * 46)})`
+  condor.style.transform = `translate3d(${between(m.width * 1.1, -m.width * 0.25, ease(clamp((flight - 0.25) / 0.6)))}px, ${m.s * ((m.narrow ? 0.43 : 0.2) + 0.05 * Math.sin(flight * 9))}px, 0) scaleY(${0.72 + 0.28 * Math.sin(flight * 46)})`
 
   // The town opens in a circle around him.
   const open = clamp((scrolled - m.pan) / m.open)

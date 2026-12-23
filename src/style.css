@@ -447,12 +447,22 @@ nav a {
 }
 /* The town's name stands on the grass of its own photo. */
 .town h2 {
-  margin-top: -1.06em;
+  /* Two lines on a phone, one on a computer. */
+  max-width: 5.4em;
+  margin-top: -1.86em;
   padding-inline: var(--side);
   color: #fff;
-  font-size: min(11.9vw, 14rem);
-  line-height: 1;
-  white-space: nowrap;
+  font-size: 19.5vw;
+  line-height: 0.86;
+}
+@media (min-width: 56rem) {
+  .town h2 {
+    max-width: none;
+    margin-top: -1.06em;
+    font-size: min(11.9vw, 14rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
 }
 .town-text {
   display: grid;
@@ -1145,7 +1155,7 @@ input:invalid {
   .in[data-in='paint'] img {
     --stroke: linear-gradient(#000 0 0) no-repeat;
     mask: var(--stroke) 0 0 / 100% 34%, var(--stroke) 100% 50% / 100% 34%, var(--stroke) 0 100% / 100% 34%;
-    animation: roller 1.5s cubic-bezier(0.45, 0, 0.35, 1) backwards;
+    animation: roller 1.15s cubic-bezier(0.45, 0, 0.35, 1) backwards;
   }
   .in[data-in='weave'] img {
     mask:
@@ -1389,7 +1399,7 @@ input:invalid {
 @media screen {
   .live {
     --s: calc(100svh - var(--bar));
-    --ph: calc(var(--s) * 0.73);
+    --ph: calc(var(--s) * 0.75);
     --cam: 0.15;
     --post: clamp(0.9rem, 1.6vw, 1.75rem);
     --rim: calc(var(--s) * (0.055 - var(--cam)));
@@ -1470,8 +1480,12 @@ input:invalid {
   .live .yard .photo {
     width: calc(var(--ph) * 1326 / 1027);
     height: var(--ph);
-    mask: linear-gradient(#000 88%, #0000), linear-gradient(90deg, #000 90%, #0000);
-    mask-composite: intersect;
+    /* Soft edges for the sky and the court; the wall itself meets the painted one edge to edge. */
+    mask:
+      linear-gradient(#000 88%, #0000),
+      linear-gradient(#0000 27.1%, #000 0 69.5%, #0000 0),
+      linear-gradient(90deg, #000 86%, #0000);
+    mask-composite: intersect, add;
   }
   .live .yard img {
     width: 100%;
@@ -1505,7 +1519,7 @@ input:invalid {
   /* The photo's wall goes on in paint. Its plaster takes over from the photo's. */
   .live .lead {
     display: block;
-    width: min(92vw, calc(var(--s) * 0.95));
+    width: max(118vw, 0px);
   }
   .live .track > :is(.hero, .lead)::before {
     top: calc(var(--ph) * 0.271);
@@ -1527,8 +1541,8 @@ input:invalid {
     margin: 0;
     padding: calc(var(--ph) * 0.045) clamp(1.25rem, 3vw, 3rem) 0;
     background: linear-gradient(90deg, #b6bcc3, #d3d8dd 30%, var(--plaster) 65%);
-    font-size: clamp(1.15rem, calc(var(--s) * 0.032), 1.9rem);
-    line-height: 1.38;
+    font-size: min(var(--s) * 0.036, 5.5vw);
+    line-height: 1.36;
   }
 
   /* 2. The tall wall */
@@ -1554,11 +1568,11 @@ input:invalid {
     z-index: 1;
     display: grid;
     align-content: start;
-    width: min(80vw, calc(var(--panel) * 0.95));
+    width: min(84vw, calc(var(--panel) * 1.05));
     height: var(--panel);
     padding: clamp(1.25rem, 3vw, 2.75rem);
     background: var(--plaster);
-    font-size: clamp(1.15rem, calc(var(--s) * 0.029), 1.6rem);
+    font-size: min(var(--s) * 0.036, 5.5vw);
     line-height: 1.45;
   }
   .live .taught li {
@@ -1623,6 +1637,7 @@ input:invalid {
   /* 3. The way up. The wall's blue becomes the sky. */
   .live .track > .climb {
     width: var(--hill);
+    margin-left: -2px;
     background: none;
   }
   .live .climb::before {
@@ -1654,7 +1669,7 @@ input:invalid {
     white-space: nowrap;
   }
   .live .climb-text p {
-    font-size: clamp(1.15rem, calc(var(--s) * 0.029), 1.6rem);
+    font-size: min(var(--s) * 0.032, 5.2vw);
     line-height: 1.45;
   }
   .live .range {
@@ -1689,7 +1704,7 @@ input:invalid {
   }
   .live .clouds {
     display: inline;
-    fill: #4a93d0;
+    fill: #2069ad;
   }
   .live .climb-read {
     position: static;
@@ -1741,7 +1756,7 @@ input:invalid {
     pointer-events: none;
   }
   .live .condor {
-    z-index: 1;
+    z-index: 0;
     width: calc(var(--s) * 0.2);
     fill: #0a2440;
   }
@@ -1784,6 +1799,9 @@ input:invalid {
     --hill: calc(var(--s) * 4.3);
     --title: calc(var(--s) * 0.165);
     --above: -95px;
+  }
+  .live .lead {
+    width: calc(var(--s) * 1.05);
   }
   .live .hero h1 {
     --title: min(11.4vw, var(--s) * 0.215);

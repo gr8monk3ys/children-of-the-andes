@@ -114,6 +114,10 @@ for (const [size, viewport] of Object.entries(SIZES)) {
   test(`the long wall on a ${size}: he runs from the yard to the town, and everything arrives`, async () => {
     const { page, problems } = await open('', { viewport, reducedMotion: 'no-preference' })
     assert.ok(await page.evaluate(() => document.documentElement.classList.contains('live')))
+    await page.waitForTimeout(3000)
+    await page.evaluate(axe)
+    const found = await page.evaluate(() => axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }))
+    assert.deepEqual(found.violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target} ${n.any[0]?.message ?? ''}`).join(' | ')}`), [])
     const kms = []
     await travel(page, async () => kms.push(Number(await page.locator('#km').inputValue())))
     assert.deepEqual(kms, [...kms].sort((a, b) => a - b), 'he never goes backwards')
