@@ -212,6 +212,23 @@ test('the language link lands on the same page in the other language', async () 
   await page.close()
 })
 
+test('a video asks nothing of YouTube until it is played, then plays in its panel', async () => {
+  const { page, problems } = await open('')
+  await page.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<p>player</p>' }))
+  const link = page.getByRole('link', { name: /Play the video from 2018/ })
+  await link.scrollIntoViewIfNeeded()
+  const panel = await page.locator('.film').nth(1).boundingBox()
+  assert.deepEqual(problems, [])
+  await link.click()
+  await page.frameLocator('.film iframe').getByText('player').waitFor()
+  assert.match(await page.locator('.film iframe').getAttribute('src'), /embed\/Gk4UFN227yo\?autoplay=1/)
+  assert.match(await page.locator('.film iframe').getAttribute('title'), /2018/)
+  const after = await page.locator('.film').nth(1).boundingBox()
+  assert.deepEqual([after.width, after.height], [panel.width, panel.height], 'the page must not jump')
+  assert.deepEqual(problems.filter((p) => !p.startsWith('left the site: https://www.youtube-nocookie.com/embed/')), [])
+  await page.close()
+})
+
 test('without JavaScript the first page is whole and the maker says what it needs', async () => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: SIZES.phone })
   const page = await context.newPage()

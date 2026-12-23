@@ -27,7 +27,7 @@ for (const [size, viewport] of Object.entries({ c: { width: 1440, height: 900 },
 // Other sizes, a few places along the way.
 for (const [size, viewport, path, stops] of [
   ['w', { width: 1920, height: 1080 }, '', [0.93, 1]], ['t', { width: 820, height: 1180 }, '', [1]], ['l', { width: 1024, height: 700 }, '', [0.92, 1]],
-  ['e', { width: 1440, height: 900 }, 'es.html', [0.92, 1]], ['f', { width: 390, height: 844 }, 'es.html', [0.9, 1]], ['q', { width: 390, height: 844 }, '', [0.9, 1]], ['d', { width: 1440, height: 900 }, '', [0.92, 0.96, 1]],
+  ['e', { width: 1440, height: 900 }, 'es.html', [0.82, 0.88, 1]], ['f', { width: 390, height: 844 }, 'es.html', [0.9, 1]], ['q', { width: 390, height: 844 }, '', [0.82, 0.87, 0.91, 1]], ['d', { width: 1440, height: 900 }, '', [0.86, 0.9, 0.95, 1]],
 ]) {
   const page = await browser.newPage({ viewport })
   await page.goto(`${site.url}/${path}`, { waitUntil: 'networkidle' })

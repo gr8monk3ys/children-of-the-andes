@@ -11,7 +11,7 @@ rmSync(out(''), { recursive: true, force: true })
 mkdirSync(out(''), { recursive: true })
 cpSync(new URL('./public', import.meta.url), out(''), { recursive: true })
 writeFileSync(out('style.css'), `${readFileSync(new URL('./src/style.css', import.meta.url), 'utf8')}\n${blurs()}\n`)
-for (const file of ['start.js', 'home.js', 'motion.js', 'wall.js', 'player.js', 'climb.js', 'maker.js', 'worksheet.js', 'profile.json']) {
+for (const file of ['start.js', 'home.js', 'films.js', 'motion.js', 'wall.js', 'player.js', 'climb.js', 'maker.js', 'worksheet.js', 'profile.json']) {
   cpSync(new URL(`./src/${file}`, import.meta.url), out(file))
 }
 for (const lang of ['en', 'es']) {

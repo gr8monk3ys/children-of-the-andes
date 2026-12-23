@@ -17,4 +17,5 @@ The first version's files, all still in this repo's history at `d33aa0e`. Each o
 | `images/landing_page.JPG` | Waiting, same. |
 | `images/students.JPG` | Waiting, same. |
 | `images/volunteer.jpg` | Waiting, same. |
+| Two videos from the program's YouTube channel (2017, 2018) | Two panels above "Write to us". Their covers are painted, not YouTube's pictures. |
 | `map.html`, the two worksheet zips | Left out: the map showed offices in Lima, the zips belong to other publishers. |

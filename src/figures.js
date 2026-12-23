@@ -102,6 +102,12 @@ export const home = () => `<svg class="landing painted" viewBox="0 0 200 200" ar
             <circle class="ball" cx="112" cy="158" r="15"/>
           </svg>`
 
+/** The button on a video, painted like the wall's figures. */
+export const play = () => `<svg class="play painted" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <path class="disc" pathLength="1" d="M101 7C154 6 194 46 194 99c1 53-40 94-93 94C47 194 6 153 7 100 6 47 48 8 101 7z"/>
+            <g class="paint"><path d="M80 57c-4-3-9 0-9 5l-1 76c0 5 5 8 9 5l64-38c4-3 4-8 0-11z"/></g>
+          </svg>`
+
 /** The person who walks up from Lima. Their feet are at 0,0. */
 export const walker = () => `<g class="walker"><path class="pack" d="M-15-41h9v20h-9z"/><circle cx="2" cy="-52" r="7"/><path d="M-6-43H7l-2 24h-10z"/><path class="step" d="M0-20V-3"/><path class="step" d="M0-20V-3"/></g>`
 

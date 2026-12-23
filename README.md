@@ -29,6 +29,7 @@ src/pages.js       the pages
 src/wall.js        moves the camera and the footballer along the wall
 src/player.js      draws him from joint angles
 src/motion.js      fetches photos early and lets each picture arrive
+src/films.js       puts YouTube's player in when someone presses play
 src/photos.json    every photo, its sizes, and whether it is cleared to show
 src/figures.js     the five painted figures
 src/worksheet.js   makes the sheets (shared by the browser and the tests)

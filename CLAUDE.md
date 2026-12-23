@@ -22,6 +22,7 @@ Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/d
 - The page must stay whole as ordinary sections: no JavaScript, reduced motion and short screens never get the
   long wall (`src/start.js`). Only pictures may be hidden before they arrive, never words.
 - New photo sizes come from `scripts/photos.py`, never by hand. The size limits are in `test/site.test.js`.
-- No runtime dependency and no request to another site: the security headers in `vercel.json` block it.
+- No runtime dependency and no request to another site: the security headers in `vercel.json` block it. The one
+  exception is YouTube's player, which `src/films.js` puts in only after someone presses play.
 - Run `npm test` before a push. CI also runs `npm run test:browser`.
 - Merging can put the site live. That is the owner's yes, never an agent's.

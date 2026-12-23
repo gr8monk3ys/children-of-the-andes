@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { full, languages } from './addresses.js'
 import { HEIGHT, TOWN_KM, WIDTH, groundPath, heightAt, scales, trailPath } from './climb.js'
-import { COPY, FACEBOOK, NAME, PAGES, SOURCE, TOWN_MAP } from './content.js'
-import { calendar, clouds, condor, figure, home as lastCircle, player, walker } from './figures.js'
+import { CHANNEL, COPY, FACEBOOK, FILMS, NAME, PAGES, SOURCE, TOWN_MAP } from './content.js'
+import { calendar, clouds, condor, figure, home as lastCircle, play, player, walker } from './figures.js'
 import { LOGO_PATH } from './logo.js'
 import { SIGN, mathSheet } from './worksheet.js'
 
@@ -201,6 +201,15 @@ ${climb({ ...t, lang })}
           </div>
           <div class="scrap" data-in="solve" aria-hidden="true">${sample.map(({ a, b }) => `<span>${a} ${SIGN.add} ${b} =<b>${a + b}</b></span>`).join('')}</div>
         </div>
+      </section>
+      <section class="films" aria-labelledby="films-title">
+        <div class="panel">
+          <h2 id="films-title">${t.films.title}</h2>
+          <p>${t.films.text} <a href="${CHANNEL}">${t.films.channel}</a></p>
+        </div>
+        ${FILMS.map(([year, id, seconds]) => `<div class="panel film">
+          <a href="https://www.youtube.com/watch?v=${id}" data-film="${id}" data-in="figure">${play()}<span class="skip-text">${t.films.play} </span><b>${year}</b> <span>${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} ${t.films.length}</span></a>
+        </div>`).join('\n        ')}
       </section>
       <section class="write" id="write" aria-labelledby="write-title">
         <div class="panel">

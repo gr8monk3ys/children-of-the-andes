@@ -1,3 +1,4 @@
+import './films.js'
 import './motion.js'
 import './wall.js'
 import { TOWN_KM, heightAt, scales } from './climb.js'

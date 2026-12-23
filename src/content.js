@@ -7,6 +7,7 @@
  * - The plan for May 2020, and printing before the trip: this repo's first version.
  * - Altitude, province, tapestries: the district's page on Spanish Wikipedia, read 2026-12-22.
  * - Ground heights: src/profile.json (Terrain Tiles on AWS), made by scripts/profile.py.
+ * - The videos (years, length, what they were for): their pages on the program's own YouTube channel, read 2026-12-22.
  * - Peru closed its borders on 16 March 2020.
  * Do not add numbers, quotes, partners or results that have no source here.
  */
@@ -14,6 +15,12 @@
 export const FACEBOOK = 'https://www.facebook.com/ChildrenotAndes/'
 export const SOURCE = 'https://github.com/gr8monk3ys/children-of-the-andes'
 export const TOWN_MAP = 'https://www.openstreetmap.org/?mlat=-11.25063&mlon=-75.86186#map=14/-11.2506/-75.8619'
+export const CHANNEL = 'https://www.youtube.com/@childrenoftheandes2586'
+/** The program's own videos: year, YouTube id, seconds. */
+export const FILMS = [
+  ['2017', 'AWKRADcWSUs', 135],
+  ['2018', 'Gk4UFN227yo', 130],
+]
 export const NAME = 'Children of the Andes'
 
 export const PAGES = {
@@ -93,6 +100,13 @@ const en = {
       title: 'Make a worksheet',
       text: 'Volunteers could not count on internet in the town, so they printed everything before they left. You can do the same here: math, or words in English and Spanish, ready for paper.',
       action: 'Make a worksheet',
+    },
+    films: {
+      title: 'The program in two videos',
+      text: 'The program made them in 2017 and 2018 to raise money for its trips. Those fundraisers are over. A video comes from YouTube only when you press play.',
+      play: 'Play the video from',
+      length: 'min, in English',
+      channel: 'Open the YouTube channel',
     },
     write: {
       title: 'Write to us',
@@ -219,6 +233,13 @@ const es = {
       title: 'Haga una hoja de práctica',
       text: 'En el pueblo los voluntarios no podían contar con internet, así que imprimían todo antes de salir. Aquí puede hacer lo mismo: matemáticas, o palabras en español y en inglés, listas para el papel.',
       action: 'Hacer una hoja',
+    },
+    films: {
+      title: 'El programa en dos videos',
+      text: 'El programa los hizo en 2017 y 2018 para reunir fondos para sus viajes. Esas colectas ya terminaron. El video viene de YouTube solo cuando usted lo pone.',
+      play: 'Ver el video de',
+      length: 'min, en inglés',
+      channel: 'Abrir el canal de YouTube',
     },
     write: {
       title: 'Escríbanos',

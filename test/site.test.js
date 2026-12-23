@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 import { address, robots, sitemap } from '../src/addresses.js'
 import { HEIGHT, STRETCH, TOWN_KM, WIDTH, heightAt, scales } from '../src/climb.js'
-import { COPY, PAGES } from '../src/content.js'
+import { COPY, FILMS, PAGES } from '../src/content.js'
 import { FIGURE_NAMES } from '../src/figures.js'
 import { PHOTOS, homePage, pupils, sheetsPage } from '../src/pages.js'
 import { KICK, STAND, run, shapes } from '../src/player.js'
@@ -185,4 +185,12 @@ test('an address that would break links stops the build', () => {
   for (const wrong of ['andes.example.org', 'http://andes.example.org', 'https://example.org/andes', 'https://example.org/?a=1']) {
     assert.throws(() => address('SITE_URL', wrong), /SITE_URL must look like/, wrong)
   }
+})
+
+test('both videos are on both pages, and YouTube is only allowed as a frame', () => {
+  for (const file of ['index.html', 'es.html']) {
+    for (const [year, id] of FILMS) assert.match(read(file), new RegExp(`watch\\?v=${id}" data-film="${id}"[^]*?<b>${year}</b>`), file)
+  }
+  const policy = readFileSync(new URL('../vercel.json', import.meta.url), 'utf8').match(/default-src[^"]*/)[0]
+  assert.deepEqual(policy.match(/[a-z-]+ https?:[^;]*/g), ['frame-src https://www.youtube-nocookie.com'])
 })
