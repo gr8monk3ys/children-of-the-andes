@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { full, languages } from './addresses.js'
 import { HEIGHT, TOWN_KM, WIDTH, groundPath, heightAt, scales, trailPath } from './climb.js'
 import { COPY, FACEBOOK, NAME, PAGES, SOURCE, TOWN_MAP } from './content.js'
 import { calendar, clouds, condor, figure, home as lastCircle, player, walker } from './figures.js'
@@ -40,15 +41,15 @@ export function pupils(t, photos = PHOTOS) {
         </div>`
 }
 
-function layout({ page, t, title, description, main, script, site }) {
+function layout({ page, t, title, description, main, script, at: { site, teacher } = {} }) {
   const file = PAGES[page][t.lang]
   const home = PAGES.home[t.lang]
-  const at = (id) => (page === 'home' ? `#${id}` : `${home}#${id}`)
+  const jump = (id) => (page === 'home' ? `#${id}` : `${home}#${id}`)
   const absolute = site
     ? `
-    <link rel="canonical" href="${site}/${file}">
-    <link rel="alternate" hreflang="en" href="${site}/${PAGES[page].en}">
-    <link rel="alternate" hreflang="es" href="${site}/${PAGES[page].es}">
+    <link rel="canonical" href="${full(site, file)}">
+    ${languages(site, page).map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${href}">`).join('\n    ')}
+    <meta property="og:url" content="${full(site, file)}">
     <meta property="og:image" content="${site}/photos/share.jpg">`
     : ''
   return `<!DOCTYPE html>
@@ -70,10 +71,10 @@ function layout({ page, t, title, description, main, script, site }) {
     <header class="top">
       <a class="home" href="${home}">${mark}<span lang="en">${NAME}</span></a>
       <nav aria-label="${t.lang === 'en' ? 'Main' : 'Principal'}">
-        <a class="more" href="${at('taught')}">${t.menu.taught}</a>
-        <a class="more" href="${at('town')}">${t.menu.town}</a>
+        <a class="more" href="${jump('taught')}">${t.menu.taught}</a>
+        <a class="more" href="${jump('town')}">${t.menu.town}</a>
         <a href="${PAGES.sheets[t.lang]}"${page === 'sheets' ? ' aria-current="page"' : ''}>${t.menu.sheets}</a>
-        <a class="more" href="${at('write')}">${t.menu.write}</a>
+        <a class="more" href="${jump('write')}">${t.menu.write}</a>
         <a class="language" href="${PAGES[page][t.other.lang]}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a>
       </nav>
     </header>
@@ -82,7 +83,7 @@ ${main}
     </main>
     <footer>
       ${mark}
-      <p>${t.town}<br>${t.credits} ${t.drawing} <a href="${SOURCE}">${t.source}</a></p>
+      <p>${t.town}<br>${t.credits} ${t.drawing} <a href="${SOURCE}">${t.source}</a></p>${teacher ? `\n      <p><a href="${teacher}/">${t.teacher}</a></p>` : ''}
     </footer>${script ? `\n    <script type="module" src="${script}"></script>` : ''}
   </body>
 </html>
@@ -120,7 +121,7 @@ function climb(t) {
       </section>`
 }
 
-export function homePage(lang, site) {
+export function homePage(lang, at) {
   const copy = COPY[lang]
   const t = copy.home
   const sample = mathSheet({ kind: 'add', level: 3, seed: 12 }).slice(0, 8)
@@ -214,10 +215,10 @@ ${climb({ ...t, lang })}
           ${drawing('machu-picchu-near', 1525, 474, ' class="near"')}
         </div>
       </section>`
-  return layout({ page: 'home', t: copy, title: t.title, description: t.description, main, script: 'home.js', site })
+  return layout({ page: 'home', t: copy, title: t.title, description: t.description, main, script: 'home.js', at })
 }
 
-export function sheetsPage(lang, site) {
+export function sheetsPage(lang, at) {
   const copy = COPY[lang]
   const t = copy.sheets
   const options = (entries, checked) =>
@@ -239,7 +240,7 @@ export function sheetsPage(lang, site) {
         <div class="desk" id="desk"></div>
       </section>
       <script type="application/json" id="words">${JSON.stringify({ lang, levels: t.levels, paper: t.paper, printFailed: t.printFailed, kinds: t.kinds, topics: t.topics })}</script>`
-  return layout({ page: 'sheets', t: copy, title: t.title, description: t.description, main, script: 'maker.js', site })
+  return layout({ page: 'sheets', t: copy, title: t.title, description: t.description, main, script: 'maker.js', at })
 }
 
 export function missingPage() {

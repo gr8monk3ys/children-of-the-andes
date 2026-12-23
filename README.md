@@ -43,8 +43,14 @@ build.js           writes dist/
 
 ## Publish it
 
-Any static host works. `vercel.json` holds the settings for Vercel. Set `SITE_URL` to the site's address so
-link previews and the language tags get full addresses. No other setting, key or account is needed.
+Any static host works, at the root of its own domain or subdomain. `vercel.json` holds the settings for Vercel.
+
+| Setting | What it does |
+|---|---|
+| `SITE_URL` | The site's own address, like `https://name.example.com`. Fills the canonical, language and share tags, `sitemap.xml` and `robots.txt`. Until it is set, search engines are told to stay out. |
+| `TEACHER_URL` | Sarahy's site for teachers. Puts a link to it at the bottom of every page. No link until it is set. |
+
+`docs/go-live.md` has the steps, from the Vercel project to the DNS record.
 
 ## Credits
 

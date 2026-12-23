@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { test } from 'node:test'
+import { address, robots, sitemap } from '../src/addresses.js'
 import { HEIGHT, STRETCH, TOWN_KM, WIDTH, heightAt, scales } from '../src/climb.js'
 import { COPY, PAGES } from '../src/content.js'
 import { FIGURE_NAMES } from '../src/figures.js'
-import { PHOTOS, pupils } from '../src/pages.js'
+import { PHOTOS, homePage, pupils, sheetsPage } from '../src/pages.js'
 import { KICK, STAND, run, shapes } from '../src/player.js'
 import { MATH, WORDS } from '../src/worksheet.js'
 
@@ -143,5 +144,45 @@ test('every subject has a figure, every choice has a name', () => {
     assert.deepEqual(Object.keys(t.kinds), [...Object.keys(MATH), 'words'])
     assert.deepEqual(Object.keys(t.topics), Object.keys(WORDS))
     for (const kind of Object.keys(MATH)) assert.equal(t.levels[kind].length, MATH[kind].length)
+  }
+})
+
+const SITE = 'https://andes.example.org'
+const TEACHER = 'https://example.org'
+const placed = Object.entries({ home: homePage, sheets: sheetsPage }).flatMap(([page, make]) =>
+  ['en', 'es'].map((lang) => [PAGES[page][lang], make(lang, { site: SITE, teacher: TEACHER })]))
+
+test('SITE_URL alone gives every page, the sitemap and robots.txt their full addresses', () => {
+  const map = sitemap(SITE)
+  for (const [file, html] of placed) {
+    const own = `${SITE}/${file === 'index.html' ? '' : file}`
+    assert.ok(html.includes(`<link rel="canonical" href="${own}">`), file)
+    assert.ok(html.includes(`<meta property="og:url" content="${own}">`), file)
+    assert.ok(html.includes(`<meta property="og:image" content="${SITE}/photos/share.jpg">`), file)
+    assert.ok(map.includes(`<loc>${own}</loc>`), file)
+    // Both languages point at each other, on the page and in the sitemap.
+    const tags = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => `${m[1]} ${m[2]}`)
+    assert.deepEqual(tags.map((tag) => tag.split(' ')[0]), ['en', 'es', 'x-default'])
+    for (const tag of tags) assert.ok(map.includes(`hreflang="${tag.split(' ')[0]}" href="${tag.split(' ')[1]}"`), tag)
+    // Everything else stays relative, so no other place holds the address.
+    const rest = html.replace(/<(?:link rel="(?:canonical|alternate)"|meta property="og:(?:url|image)")[^>]*>/g, '')
+    assert.ok(!rest.includes(SITE), file)
+  }
+  assert.match(robots(SITE), new RegExp(`Allow: /\n\nSitemap: ${SITE}/sitemap.xml`))
+})
+
+test('without SITE_URL search engines are kept out, and without TEACHER_URL there is no link to Sarahy’s site', () => {
+  assert.match(robots(''), /Disallow: \/\n$/)
+  const plain = homePage('en', { site: '', teacher: '' })
+  assert.doesNotMatch(plain, /rel="canonical"|og:url/)
+  assert.ok(!plain.includes(COPY.en.teacher))
+  for (const [file, html] of placed) assert.ok(html.includes(`<a href="${TEACHER}/">`), file)
+})
+
+test('an address that would break links stops the build', () => {
+  assert.equal(address('SITE_URL', ' https://andes.example.org/ '), SITE)
+  assert.equal(address('SITE_URL', undefined), '')
+  for (const wrong of ['andes.example.org', 'http://andes.example.org', 'https://example.org/andes', 'https://example.org/?a=1']) {
+    assert.throws(() => address('SITE_URL', wrong), /SITE_URL must look like/, wrong)
   }
 })

@@ -144,6 +144,7 @@ const en = {
   credits: 'First built at HackMerced in March 2020 by Lorenzo Scaturchio, Paulo and Jet.',
   drawing: 'The drawing of Machu Picchu is from that first version.',
   source: 'See the code',
+  teacher: 'Sarahy’s site for teachers',
   town: 'San Pedro de Cajas, Junín, Peru',
 }
 
@@ -269,6 +270,7 @@ const es = {
   credits: 'Hecho por primera vez en HackMerced, en marzo de 2020, por Lorenzo Scaturchio, Paulo y Jet.',
   drawing: 'El dibujo de Machu Picchu viene de esa primera versión.',
   source: 'Ver el código',
+  teacher: 'El sitio de Sarahy para docentes',
   town: 'San Pedro de Cajas, Junín, Perú',
 }
 

@@ -8,7 +8,7 @@ const config = JSON.parse(await readFile(new URL('../../vercel.json', import.met
 const headers = Object.fromEntries(config.headers[0].headers.map(({ key, value }) => [key, value]))
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.xml': 'application/xml',
 }
 
 export async function serve() {
