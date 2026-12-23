@@ -600,7 +600,7 @@ input[type='range']::-moz-range-thumb {
   gap: 2.5rem;
 }
 .missing h1 {
-  color: var(--coral);
+  color: var(--blue);
   font-size: clamp(6rem, 20vw, 14rem);
 }
 footer {
@@ -866,15 +866,15 @@ input:invalid {
 }
 
 @media print {
-  .sheets .top,
-  .sheets .skip,
-  .sheets main ~ footer,
-  .sheets form {
+  .on-sheets .top,
+  .on-sheets .skip,
+  .on-sheets main ~ footer,
+  .on-sheets form {
     display: none;
   }
-  .sheets,
-  .sheets .maker,
-  .sheets .desk {
+  .on-sheets,
+  .on-sheets .maker,
+  .on-sheets .desk {
     display: block;
     padding: 0;
     background: none;

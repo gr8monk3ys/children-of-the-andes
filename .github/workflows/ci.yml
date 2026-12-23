@@ -38,3 +38,18 @@ jobs:
           name: evidence
           path: evidence
           retention-days: 7
+      - name: Pictures in the log (temporary)
+        if: always()
+        run: |
+          cat > shrink.mjs <<'JS'
+          import { chromium } from 'playwright'
+          import { readdirSync, readFileSync } from 'node:fs'
+          const b = await chromium.launch(); const p = await b.newPage()
+          for (const f of readdirSync('evidence').filter((f) => f.endsWith('.png'))) {
+            const src = 'data:image/png;base64,' + readFileSync('evidence/' + f, 'base64')
+            const out = await p.evaluate(async (src) => { const i = new Image(); i.src = src; await i.decode(); const s = Math.min(1, 1100 / i.width); const c = new OffscreenCanvas(Math.round(i.width * s), Math.round(i.height * s)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); const u = new Uint8Array(await (await c.convertToBlob({ type: 'image/webp', quality: 0.72 })).arrayBuffer()); let t = ''; for (const x of u) t += String.fromCharCode(x); return btoa(t) }, src)
+            console.log('PIC-BEGIN ' + f); console.log(out.replace(/(.{4000})/g, '$1\n')); console.log('PIC-END')
+          }
+          await b.close()
+          JS
+          node shrink.mjs

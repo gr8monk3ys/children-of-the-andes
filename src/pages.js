@@ -37,7 +37,7 @@ function layout({ page, t, title, description, main, script, site }) {
     <link rel="preload" href="fonts/londrina-solid.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
   </head>
-  <body class="${page}">
+  <body class="on-${page}">
     <a class="skip" href="#main">${t.skip}</a>
     <header class="top">
       <a class="home" href="${home}">${mark}<span lang="en">${NAME}</span></a>
@@ -197,7 +197,7 @@ export function missingPage() {
     main: `      <section class="write missing"><div class="panel"><h1>404</h1>${part(COPY.en)}${part(COPY.es)}</div></section>`,
   })
   // Served at whatever address was asked for, so every link starts from the root.
-  return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n    <base href="/">').replaceAll('href="#', 'href="index.html#')
+  return html.replace(/\s*<a class="skip".*<\/a>/, '').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n    <base href="/">').replaceAll('href="#', 'href="index.html#')
 }
 
 export function icon() {
