@@ -25,8 +25,9 @@ with the ball. The camera follows him, sideways, along the same wall as it goes 
 4. **The town.** A painted circle opens around him onto the photo of San Pedro de Cajas.
 5. **On paper.** Weavings are woven in, the alpacas look up, the court lines of the 2020 plan are painted, a
    worksheet solves itself.
-6. **The last wall.** San Pedro de Cajas, drawn from the town photo in the flat style of the first version's
-   Machu Picchu. His circle is there once more, small. (It first filled a panel; the owner found that too much.)
+6. **The end.** The wall stops at a section in the red, white and red of Peru's flag, with the town's church.
+   Then the sun sets behind San Pedro de Cajas, drawn over the town photo in the flat style of the first
+   version's Machu Picchu. The footballer isn't here: the owner found him too much, twice.
 
 Pictures are on the wall, titles are painted on the ground, and he runs over them.
 

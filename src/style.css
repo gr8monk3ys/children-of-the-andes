@@ -862,6 +862,7 @@ input[type='range']::-moz-range-thumb {
 }
 .flag h2 {
   color: var(--flag);
+  font-size: clamp(3.2rem, 6.4vw, 6.5rem);
 }
 .church {
   width: min(100%, 22rem);
@@ -939,6 +940,7 @@ footer.earth::before {
   width: calc(var(--view) * 0.28);
   aspect-ratio: 1;
   margin-left: calc(var(--view) * -0.14);
+  will-change: transform;
   border-radius: 50%;
   background: radial-gradient(#fff 30%, #fff8dc 55%, #ffe27a);
   box-shadow:
