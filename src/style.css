@@ -851,7 +851,7 @@ input[type='range']::-moz-range-thumb {
 
 /* Write to us: where the wall ends, in the red, white and red of Peru's flag */
 .flag {
-  --band: clamp(1.1rem, 16vw, 20rem);
+  --band: clamp(1.5rem, 24vw - 4rem, 20rem);
   display: grid;
   align-items: end;
   padding: 0 calc(var(--band) + clamp(1.25rem, 4vw, 4rem));
@@ -951,8 +951,8 @@ footer.earth::before {
   position: absolute;
   inset: -260%;
   border-radius: 50%;
-  background: repeating-conic-gradient(rgb(255 240 180 / 0.34) 0 5deg, transparent 8deg 15deg, rgb(255 240 180 / 0.2) 18deg 21deg, transparent 24deg 30deg);
-  mask: radial-gradient(#000 12%, transparent 68%);
+  background: repeating-conic-gradient(transparent 0, rgb(255 240 180 / 0.36) 3deg 5deg, transparent 9deg 15deg, rgb(255 240 180 / 0.22) 18deg 19deg, transparent 23deg 30deg);
+  mask: radial-gradient(closest-side, transparent 15.5%, #000 17%, transparent);
 }
 .missing {
   padding: var(--post);
