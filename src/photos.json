@@ -1,0 +1,11 @@
+{
+  "schoolyard": {"from": "scripts/schoolyard.webp", "widths": [480, 760, 1040, 1326], "cleared": true, "height": 1027, "blur": "UklGRowAAABXRUJQVlA4IIAAAACQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYgCdFQA5/8BiMOPfszj+4APo2QAA/r/JR8WTYfHDY1UmLXba7/b7Vnlmq+mwNRuJOuI9Z5GIOwWKlz3DB/5eANq8KwIK/dBq9sGMAriXOW2PGnA/WYq2fnRCK2lE/iMfkbVmxzKAAA=="},
+  "town": {"from": "san-pedro.JPG", "widths": [480, 800, 1200, 1600], "cleared": true, "height": 1067, "blur": "UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaACdL1yBkHWYZqqeBBgAAP7G81QP0pO2dm/hzutRENiRshlhKy/I5021fu2U+hgZVc8MrsTXqcYYxNxSi1mbHz7UmcK1TWzp6Qc8KTH8OMAA"},
+  "volunteers": {"from": "volunteers.JPG", "crop": [0, 250, 1500, 1000], "widths": [480, 760, 1080, 1400], "cleared": true, "height": 700, "blur": "UklGRpIAAABXRUJQVlA4IIYAAADQAwCdASoUAAoAPu1iqU2ppaOiMAgBMB2JYwCw7A4LEmrvSjYoG8gA/tp/lhT81qYrfDTRv5dXw+K/RRz0IPHz2ILW0/3Y4rTF8CEBp467GRG/UkrJo6DvfzI9Qb0EWQgugHMlGKZ2OEyfU6bD1lvhGxkHY2enMvgeDxcDwguT8JYUgjgAAA=="},
+  "weavings": {"from": "peru-flag.JPG", "crop": [0, 150, 1600, 1067], "widths": [400, 640, 900], "cleared": true, "height": 516, "blur": "UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JbACdMoEnAANmh9aUX41Q8YQA/uxXtvJic9HOMl9NggAD7c14o1znOwS7GePA/bBBKdDlHOZ82qO4OG+TlsLa1QcCBLgW55X+bc0pLAhCqrHdTbd1q7yWBastiQ8UkPmpj3/cfh7/uP02Xqv0q5gbGETWKboqbtikAAAA"},
+  "alpacas": {"from": "llamas.jpg", "crop": [254, 122, 1596, 1063], "widths": [400, 640, 900], "cleared": true, "height": 631, "blur": "UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JYwCw7BTBrqU8rfhIBoAA+kaX3s4ujt39hTN5I/+CXyB88NCpDRSwk34+t+obaqs9yF1gs2d51KdfZjyf3uC7DrJiM0ONKXqCriC4AAA="},
+  "lookout": {"from": "form-photo.JPG", "crop": [302, 0, 1166, 864], "widths": [400, 640], "cleared": false},
+  "class": {"from": "landing_page.JPG", "crop": [400, 0, 1467, 1067], "widths": [400, 640], "cleared": false},
+  "students": {"from": "students.JPG", "crop": [330, 0, 1397, 1067], "widths": [400, 640], "cleared": false},
+  "lesson": {"from": "volunteer.jpg", "crop": [230, 0, 1322, 1092], "widths": [400, 640], "cleared": false}
+}

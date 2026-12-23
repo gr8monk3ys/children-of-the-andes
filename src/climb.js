@@ -23,6 +23,13 @@ export function groundPath(profile) {
   return `M0 ${HEIGHT}L${top}L${WIDTH} ${HEIGHT}Z`
 }
 
+/** The line walked, from Lima to the town. */
+export function trailPath(profile) {
+  const { x, y } = scales(profile)
+  const points = [...profile.filter(([km]) => km >= 0 && km < TOWN_KM), [TOWN_KM, heightAt(profile, TOWN_KM)]]
+  return `M${points.map(([km, m]) => `${x(km).toFixed(1)} ${y(m).toFixed(1)}`).join('L')}`
+}
+
 /** Height of the ground at a distance from Lima, between the measured points. */
 export function heightAt(profile, km) {
   const i = profile.findIndex(([at]) => at >= km)

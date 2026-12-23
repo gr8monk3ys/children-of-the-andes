@@ -43,6 +43,13 @@ const en = {
         health: 'Health, for parents',
       },
     },
+    // Photos that wait for the families' permission (photos.json, "cleared").
+    pupils: {
+      lookout: 'A student in a red hat makes binoculars with both hands in front of the painted wall.',
+      class: 'Two children work with paper and pencils at a light blue table.',
+      students: 'Two girls in blue school cardigans stand arm in arm on the grass.',
+      lesson: 'A volunteer laughs with five students in a classroom.',
+    },
     people: {
       title: 'Who came',
       text: [
@@ -135,6 +142,7 @@ const en = {
   },
   missing: { title: 'This page is not here', text: 'The address may be old or mistyped.', action: 'Go to the first page' },
   credits: 'First built at HackMerced in March 2020 by Lorenzo Scaturchio, Paulo and Jet.',
+  drawing: 'The drawing of Machu Picchu is from that first version.',
   source: 'See the code',
   town: 'San Pedro de Cajas, Junín, Peru',
 }
@@ -160,6 +168,12 @@ const es = {
         spanish: 'Español',
         health: 'Salud, para los padres',
       },
+    },
+    pupils: {
+      lookout: 'Un alumno con sombrero rojo hace unos binoculares con las manos delante del muro pintado.',
+      class: 'Dos niños trabajan con papel y lápices en una mesa celeste.',
+      students: 'Dos niñas con chompa azul del colegio, abrazadas sobre el pasto.',
+      lesson: 'Un voluntario ríe con cinco alumnos en un salón de clase.',
     },
     people: {
       title: 'Quiénes vinieron',
@@ -253,6 +267,7 @@ const es = {
   },
   missing: { title: 'Esta página no existe', text: 'La dirección puede ser antigua o estar mal escrita.', action: 'Ir a la primera página' },
   credits: 'Hecho por primera vez en HackMerced, en marzo de 2020, por Lorenzo Scaturchio, Paulo y Jet.',
+  drawing: 'El dibujo de Machu Picchu viene de esa primera versión.',
   source: 'Ver el código',
   town: 'San Pedro de Cajas, Junín, Perú',
 }

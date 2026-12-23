@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
-import { HEIGHT, TOWN_KM, WIDTH, groundPath, heightAt, scales } from './climb.js'
+import { HEIGHT, TOWN_KM, WIDTH, groundPath, heightAt, scales, trailPath } from './climb.js'
 import { COPY, FACEBOOK, NAME, PAGES, SOURCE, TOWN_MAP } from './content.js'
-import { figure } from './figures.js'
+import { calendar, clouds, condor, figure, home as lastCircle, player, walker } from './figures.js'
 import { LOGO_PATH } from './logo.js'
 import { SIGN, mathSheet } from './worksheet.js'
 
@@ -9,8 +9,36 @@ export const profile = JSON.parse(readFileSync(new URL('./profile.json', import.
 
 const mark = '<img class="mark" src="logo.svg" width="2044" height="1228" alt="">'
 
-const photo = ({ name, small, width, height, alt, sizes, eager }) =>
-  `<img src="photos/${name}.webp"${small ? ` srcset="photos/${name}-small.webp ${small}w, photos/${name}.webp ${width}w" sizes="${sizes}"` : ''} width="${width}" height="${height}" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`
+export const PHOTOS = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url)))
+
+/**
+ * A photo in every size we have, over a blurred stand-in that is already in the stylesheet.
+ * `way` is how it arrives when it comes into view: see motion.js.
+ */
+function photo(name, { alt, sizes, eager, way }) {
+  const { widths, height } = PHOTOS[name]
+  const set = (type) => widths.map((w) => `photos/${name}-${w}.${type} ${w}w`).join(', ')
+  return `<picture class="photo blur-${name}"${way ? ` data-in="${way}"` : ''}><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="photos/${name}-${widths[1]}.webp" srcset="${set('webp')}" sizes="${sizes}" width="${widths.at(-1)}" height="${height}" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></picture>`
+}
+
+/** The stand-ins, one rule for each photo. build.js adds them to style.css. */
+export const blurs = () =>
+  Object.entries(PHOTOS)
+    .filter(([, { cleared }]) => cleared)
+    .map(([name, { blur }]) => `.blur-${name}{background-image:url(data:image/webp;base64,${blur})}`)
+    .join('\n')
+
+const drawing = (name, width, height, more = '') => `<img${more} src="drawings/${name}.webp" width="${width}" height="${height}" alt="" loading="lazy">`
+
+/** Photos of students, in a row on the wall. Each shows up once photos.json says it is cleared. */
+export function pupils(t, photos = PHOTOS) {
+  const names = Object.keys(t.pupils).filter((name) => photos[name].cleared)
+  if (!names.length) return ''
+  return `
+        <div class="pupils">
+          ${names.map((name) => photo(name, { alt: t.pupils[name], sizes: '(min-width: 56rem) 25vw, 45vw', way: 'paint' })).join('\n          ')}
+        </div>`
+}
 
 function layout({ page, t, title, description, main, script, site }) {
   const file = PAGES[page][t.lang]
@@ -35,17 +63,17 @@ function layout({ page, t, title, description, main, script, site }) {
     <meta name="theme-color" content="#1273be">${absolute}
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/londrina-solid.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">${page === 'home' && script ? '\n    <script src="start.js"></script>' : ''}
   </head>
   <body class="on-${page}">
     <a class="skip" href="#main">${t.skip}</a>
     <header class="top">
       <a class="home" href="${home}">${mark}<span lang="en">${NAME}</span></a>
       <nav aria-label="${t.lang === 'en' ? 'Main' : 'Principal'}">
-        <a href="${at('taught')}">${t.menu.taught}</a>
-        <a href="${at('town')}">${t.menu.town}</a>
+        <a class="more" href="${at('taught')}">${t.menu.taught}</a>
+        <a class="more" href="${at('town')}">${t.menu.town}</a>
         <a href="${PAGES.sheets[t.lang]}"${page === 'sheets' ? ' aria-current="page"' : ''}>${t.menu.sheets}</a>
-        <a href="${at('write')}">${t.menu.write}</a>
+        <a class="more" href="${at('write')}">${t.menu.write}</a>
         <a class="language" href="${PAGES[page][t.other.lang]}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a>
       </nav>
     </header>
@@ -53,8 +81,8 @@ function layout({ page, t, title, description, main, script, site }) {
 ${main}
     </main>
     <footer>
-      <p>${t.town}</p>
-      <p>${t.credits} <a href="${SOURCE}">${t.source}</a></p>
+      ${mark}
+      <p>${t.town}<br>${t.credits} ${t.drawing} <a href="${SOURCE}">${t.source}</a></p>
     </footer>${script ? `\n    <script type="module" src="${script}"></script>` : ''}
   </body>
 </html>
@@ -68,22 +96,26 @@ function climb(t) {
   const number = (n) => (t.lang === 'en' ? n.toLocaleString('en-US') : String(n))
   return `      <section class="climb" id="climb" aria-labelledby="climb-title">
         <div class="wide climb-text">
-          <h2 id="climb-title">${c.title}</h2>
+          <h2 id="climb-title" data-sky>${c.title}</h2>
           <p>${c.text}</p>
         </div>
+        ${clouds()}
         <div class="range">
-          <svg viewBox="0 0 ${WIDTH} ${HEIGHT}" aria-hidden="true" focusable="false">
+          <svg viewBox="0 0 ${WIDTH} ${HEIGHT}" data-lima="${x(0).toFixed(1)}" data-town="${x(TOWN_KM).toFixed(1)}" aria-hidden="true" focusable="false">
+            <clipPath id="walked"><rect width="${x(TOWN_KM).toFixed(1)}" height="${HEIGHT}"/></clipPath>
+            <rect class="deep" y="${HEIGHT - 1}" width="${WIDTH}" height="900"/>
             <path class="ground" d="${groundPath(profile)}"/>
-            <g class="place"><path d="M${x(0)} ${y(138) - 8}V${y(138) - 40}"/><text x="${x(0)}" y="${y(138) - 50}" text-anchor="middle">${c.from}</text></g>
-            <g class="place"><path d="M${x(TOWN_KM)} ${y(town) - 8}V${y(town) - 62}"/><text x="${x(TOWN_KM) + 60}" y="${y(town) - 72}" text-anchor="end">${c.to}</text></g>
-            <g class="walker" transform="translate(${x(TOWN_KM).toFixed(1)} ${y(town).toFixed(1)})"><circle r="11"/></g>
+            <path class="trail" clip-path="url(#walked)" d="${trailPath(profile)}"/>
+            <g class="place" transform="translate(${x(0).toFixed(1)} ${y(138).toFixed(1)})"><g><path d="M0-66v-18"/><text y="-92" text-anchor="middle">${c.from}</text></g></g>
+            <g class="place" transform="translate(${x(TOWN_KM).toFixed(1)} ${y(town).toFixed(1)})"><g><path d="M0-66v-18"/><text x="60" y="-92" text-anchor="end">${c.to}</text></g></g>
+            <g class="at" transform="translate(${x(TOWN_KM).toFixed(1)} ${y(town).toFixed(1)})">${walker()}</g>
           </svg>
         </div>
         <div class="wide climb-read">
           <label for="km">${c.slider}</label>
           <input id="km" type="range" min="0" max="${TOWN_KM}" step="0.1" value="${TOWN_KM}">
           <output for="km" id="read"><span><b data-km>${Math.round(TOWN_KM)}</b> ${c.read.km}</span> <span><b data-m>${number(4014)}</b> ${c.read.m}</span></output>
-          <p class="small">${c.note} <a href="${TOWN_MAP}">${c.map}</a></p>
+          <p class="small note">${c.note} <a href="${TOWN_MAP}">${c.map}</a></p>
         </div>
       </section>`
 }
@@ -92,50 +124,67 @@ export function homePage(lang, site) {
   const copy = COPY[lang]
   const t = copy.home
   const sample = mathSheet({ kind: 'add', level: 3, seed: 12 }).slice(0, 8)
-  const main = `      <section class="hero">
+  const town = (alt) => photo('town', { alt, sizes: '100vw' })
+  const main = `      <div class="wall">
+        <div class="stage">
+          <div class="track">
+      <section class="hero">
         <div class="yard">
-          ${photo({ name: 'schoolyard', small: 760, width: 1326, height: 1027, alt: t.heroAlt, sizes: '(min-width: 56rem) 62vw, 100vw', eager: true })}
+          ${photo('schoolyard', { alt: t.heroAlt, sizes: '(min-width: 56rem) 65vw, 88vw', eager: true })}
+          <svg class="empty" viewBox="0 0 1326 1027" aria-hidden="true" focusable="false"><path d="M571 435c56 0 97 42 98 98 1 57-42 100-99 100-56 0-98-43-97-99 0-56 42-99 98-99z"/></svg>
         </div>
         <div class="drawn">
-          <div class="panel"><h1 lang="en"><span>Children of</span> <span>the Andes</span></h1></div>
+          <div class="panel"><h1 lang="en" data-floor><span>Children of</span> <span>the Andes</span></h1></div>
         </div>
       </section>
       <section class="lead"><p class="wide">${t.lead}</p></section>
       <section class="taught" id="taught" aria-labelledby="taught-title">
         <div class="panel say">
-          <h2 id="taught-title">${t.taught.title}</h2>
+          <h2 id="taught-title" data-floor>${t.taught.title}</h2>
           <p>${t.taught.text}</p>
         </div>
         <ul>
           ${Object.entries(t.taught.items)
-            .map(([name, label]) => `<li class="panel">${figure(name)}<span>${label}</span></li>`)
+            .map(([name, label]) => `<li class="panel" data-in="figure">${figure(name)}<span>${label}</span></li>`)
             .join('\n          ')}
-        </ul>
+        </ul>${pupils(t)}
       </section>
       <section class="people" aria-labelledby="people-title">
-        ${photo({ name: 'volunteers', small: 760, width: 1400, height: 700, alt: t.people.alt, sizes: '(min-width: 56rem) 66vw, 100vw' })}
+        ${photo('volunteers', { alt: t.people.alt, sizes: '(min-width: 56rem) 66vw, 90vw', way: 'paint' })}
         <div>
-          <h2 id="people-title">${t.people.title}</h2>
+          <h2 id="people-title" data-floor>${t.people.title}</h2>
           ${t.people.text.map((p) => `<p>${p}</p>`).join('\n          ')}
         </div>
       </section>
+${climb({ ...t, lang })}
+          </div>
+          ${condor()}
+          <div class="scene">
+            <div class="depth">
+              ${town(t.town.alt)}
+              ${town('').replace('photo blur-town', 'land')}
+            </div>
+          </div>
+          <span class="iris" aria-hidden="true"></span>
+          ${player()}
+        </div>
+      </div>
       <section class="town" id="town" aria-labelledby="town-title">
-        ${photo({ name: 'town', small: 800, width: 1600, height: 1067, alt: t.town.alt, sizes: '100vw' })}
+        <h2 id="town-title">${t.town.title}</h2>
         <div class="town-text">
           <div>
-            <h2 id="town-title">${t.town.title}</h2>
             ${t.town.text.map((p) => `<p>${p}</p>`).join('\n            ')}
           </div>
-          ${photo({ name: 'weavings', width: 900, height: 516, alt: t.town.weavingsAlt })}
-          ${photo({ name: 'alpacas', width: 900, height: 631, alt: t.town.alpacasAlt })}
+          ${photo('weavings', { alt: t.town.weavingsAlt, sizes: '(min-width: 56rem) 60vw, 80vw', way: 'weave' })}
+          ${photo('alpacas', { alt: t.town.alpacasAlt, sizes: '(min-width: 56rem) 36vw, 70vw', way: 'rise' })}
         </div>
       </section>
-${climb({ ...t, lang })}
       <section class="plan" aria-labelledby="plan-title">
         <div class="wide">
+          ${calendar()}
           <h2 id="plan-title">${t.plan.title}</h2>
           <p>${t.plan.text}</p>
-          <ol>
+          <ol data-in="lanes">
             ${t.plan.days
               .map(([day, what]) => `<li><time datetime="2020-05-${day}"><b>${day}</b> ${t.plan.month}</time><span>${what}</span></li>`)
               .join('\n            ')}
@@ -149,16 +198,21 @@ ${climb({ ...t, lang })}
             <p>${t.sheets.text}</p>
             <a class="button" href="${PAGES.sheets[lang]}">${t.sheets.action}</a>
           </div>
-          <div class="scrap" aria-hidden="true">${sample.map(({ a, b }) => `<span>${a} ${SIGN.add} ${b} =</span>`).join('')}</div>
+          <div class="scrap" data-in="solve" aria-hidden="true">${sample.map(({ a, b }) => `<span>${a} ${SIGN.add} ${b} =<b>${a + b}</b></span>`).join('')}</div>
         </div>
       </section>
       <section class="write" id="write" aria-labelledby="write-title">
         <div class="panel">
           <h2 id="write-title">${t.write.title}</h2>
           <p>${t.write.text}</p>
-          <a class="button" href="${FACEBOOK}">${t.write.action}</a>
+          <a class="button facebook" href="${FACEBOOK}">${drawing('facebook', 96, 96)}${t.write.action}</a>
         </div>
-        <div class="panel sign">${mark}</div>
+        <div class="panel sign" data-in="land">${lastCircle()}</div>
+        <div class="panel peak" aria-hidden="true">
+          <span class="sun"></span>
+          ${drawing('machu-picchu-far', 1525, 474, ' class="far"')}
+          ${drawing('machu-picchu-near', 1525, 474, ' class="near"')}
+        </div>
       </section>`
   return layout({ page: 'home', t: copy, title: t.title, description: t.description, main, script: 'home.js', site })
 }

@@ -99,12 +99,60 @@ test('the slider walks from Lima to the town', async () => {
   await page.close()
 })
 
-test('the walk up plays once by itself and ends in the town', async () => {
+/** Scrolls like a person with a wheel, so everything has the chance to arrive. */
+async function travel(page, visit = async () => {}) {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+  const step = page.viewportSize().height * 0.55
+  for (let y = 0, i = 0; y < height + step; y += step, i++) {
+    await page.mouse.wheel(0, step)
+    await page.waitForTimeout(450)
+    await visit(i)
+  }
+}
+
+for (const [size, viewport] of Object.entries(SIZES)) {
+  test(`the long wall on a ${size}: he runs from the yard to the town, and everything arrives`, async () => {
+    const { page, problems } = await open('', { viewport, reducedMotion: 'no-preference' })
+    assert.ok(await page.evaluate(() => document.documentElement.classList.contains('live')))
+    const kms = []
+    await travel(page, async () => kms.push(Number(await page.locator('#km').inputValue())))
+    assert.deepEqual(kms, [...kms].sort((a, b) => a - b), 'he never goes backwards')
+    assert.equal(kms.at(-1), 156.1)
+    assert.equal(await page.locator('[data-m]').textContent(), '4,014')
+    assert.equal(await page.locator('[data-in]:not(.in)').count(), 0, 'something never arrived')
+    const blank = await page.evaluate(() => [...document.images].filter((img) => !img.complete || !img.naturalWidth).map((img) => img.src))
+    assert.deepEqual(blank, [])
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'scrolls sideways')
+    assert.deepEqual(problems, [])
+    await page.close()
+  })
+}
+
+test('menu links and the map link bring the camera to their part of the wall', async () => {
   const { page } = await open('', { reducedMotion: 'no-preference' })
-  await page.locator('.range').scrollIntoViewIfNeeded()
-  await page.waitForFunction(() => Number(document.querySelector('#km').value) < 150)
-  await page.waitForFunction(() => document.querySelector('[data-m]').textContent === '4,014')
+  await page.getByRole('link', { name: 'What volunteers taught' }).click()
+  await page.waitForFunction(() => Math.abs(document.querySelector('#taught').getBoundingClientRect().left) < 40)
+  await page.locator('.note a').focus()
+  await page.waitForFunction(() => { const r = document.querySelector('.note a').getBoundingClientRect(); return r.left > 0 && r.right < innerWidth && r.bottom < innerHeight })
   await page.close()
+})
+
+test('asking for less motion, or losing the script, gives ordinary sections with nothing hidden', async () => {
+  const visible = (page) => page.evaluate(() => ({
+    live: document.documentElement.classList.contains('live'),
+    sideways: document.documentElement.scrollWidth > innerWidth,
+    hidden: [...document.querySelectorAll('main img, main h2, main p')].filter((e) => getComputedStyle(e).opacity !== '1').length,
+  }))
+  const { page } = await open('', { reducedMotion: 'no-preference' })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.waitForTimeout(300)
+  assert.deepEqual(await visible(page), { live: false, sideways: false, hidden: 0 })
+  await page.close()
+  const broken = await browser.newPage({ viewport: SIZES.phone })
+  await broken.route('**/wall.js', (route) => route.abort())
+  await broken.goto(site.url)
+  assert.deepEqual(await visible(broken), { live: false, sideways: false, hidden: 0 })
+  await broken.close()
 })
 
 test('the maker makes, remembers and prints every kind of sheet', async () => {

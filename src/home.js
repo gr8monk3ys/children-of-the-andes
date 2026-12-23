@@ -1,8 +1,12 @@
+import './motion.js'
+import './wall.js'
 import { TOWN_KM, heightAt, scales } from './climb.js'
 
 const slider = document.querySelector('#km')
 const section = document.querySelector('.climb')
-const walker = section.querySelector('.walker')
+const walker = section.querySelector('.at')
+const walked = section.querySelector('#walked rect')
+const legs = section.querySelectorAll('.limb')
 const [kmText, mText] = section.querySelectorAll('[data-km], [data-m]')
 const format = new Intl.NumberFormat(document.documentElement.lang === 'es' ? 'es-PE' : 'en-US', { useGrouping: document.documentElement.lang !== 'es' })
 const townText = mText.textContent
@@ -16,6 +20,10 @@ function start(profile) {
   function show(km) {
     const m = heightAt(profile, km)
     walker.setAttribute('transform', `translate(${x(km).toFixed(1)} ${y(m).toFixed(1)})`)
+    walked.setAttribute('width', x(km).toFixed(1))
+    // A stride every two kilometers, standing still in the town.
+    const swing = km >= TOWN_KM ? 9 : 32 * Math.sin((km * Math.PI) / 2)
+    legs.forEach((leg, i) => leg.setAttribute('transform', `rotate(${(i ? -swing : swing).toFixed(1)} 0 -20)`))
     section.style.setProperty('--at', String(km / TOWN_KM))
     kmText.textContent = format.format(Math.round(km))
     // The town's own published height, not the nearest measured point.
@@ -30,7 +38,8 @@ function start(profile) {
   })
   show(TOWN_KM)
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  // On the long wall, scrolling is what walks the way up.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('live')) return
   // Walk the way up once, the first time it is in view.
   const seen = new IntersectionObserver(
     ([entry]) => {

@@ -1,10 +1,12 @@
 /** Reads the finished pages in dist/. `npm test` builds them first. */
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 import { HEIGHT, STRETCH, TOWN_KM, WIDTH, heightAt, scales } from '../src/climb.js'
 import { COPY, PAGES } from '../src/content.js'
 import { FIGURE_NAMES } from '../src/figures.js'
+import { PHOTOS, pupils } from '../src/pages.js'
+import { KICK, STAND, run, shapes } from '../src/player.js'
 import { MATH, WORDS } from '../src/worksheet.js'
 
 const dist = new URL('../dist/', import.meta.url)
@@ -66,10 +68,59 @@ test('nothing on the pages that must not be published', () => {
   }
 })
 
+const cleared = Object.entries(PHOTOS).filter(([, photo]) => photo.cleared)
+
 test('only the photos that were cleared for the site are published', () => {
   // The others show children whose faces can be recognised. See docs/adr/0001.
-  const names = new Set(readdirSync(new URL('photos/', dist)).map((f) => f.replace(/(-small)?\.\w+$/, '')))
-  assert.deepEqual([...names].sort(), ['alpacas', 'schoolyard', 'share', 'town', 'volunteers', 'weavings'])
+  const names = new Set(readdirSync(new URL('photos/', dist)).map((f) => f.replace(/(-\d+)?\.\w+$/, '')))
+  assert.deepEqual([...names].sort(), ['share', ...cleared.map(([name]) => name)].sort())
+  assert.deepEqual(cleared.map(([name]) => name), ['schoolyard', 'town', 'volunteers', 'weavings', 'alpacas'], 'a new photo needs the owner to say its families agreed')
+  for (const name of Object.keys(COPY.en.home.pupils)) assert.doesNotMatch(read('index.html') + read('style.css'), new RegExp(`photos/${name}-|blur-${name}`))
+})
+
+test('a photo of students takes its place on the wall as soon as it is cleared', () => {
+  const waiting = Object.keys(COPY.en.home.pupils)
+  assert.equal(pupils(COPY.en.home, PHOTOS), '')
+  const all = Object.fromEntries(waiting.map((name) => [name, { ...PHOTOS[name], cleared: true }]))
+  for (const t of [COPY.en.home, COPY.es.home]) {
+    const html = pupils(t, all)
+    assert.equal(html.match(/<img /g).length, 4)
+    for (const name of waiting) assert.ok(html.includes(`alt="${t.pupils[name]}"`))
+  }
+})
+
+test('photos stay light, keep their place and have a stand-in', () => {
+  const size = (file) => statSync(new URL(file, dist)).size
+  const css = read('style.css')
+  for (const [name, { widths }] of cleared) {
+    assert.ok(size(`photos/${name}-${widths.at(-1)}.avif`) < 150_000, `${name} is too heavy`)
+    for (const w of widths) assert.ok(size(`photos/${name}-${w}.avif`) < size(`photos/${name}-${w}.webp`))
+    assert.match(css, new RegExp(`\\.blur-${name}\\{`))
+  }
+  for (const file of ['index.html', 'es.html']) {
+    const images = read(file).match(/<img\b[^>]*>/g)
+    for (const img of images) assert.match(img, /width="\d+" height="\d+"/, img)
+    assert.equal(images.filter((img) => img.includes('fetchpriority="high"')).length, 1)
+  }
+})
+
+test('every picture of the first version has a place on both pages', () => {
+  for (const file of ['index.html', 'es.html']) {
+    const html = read(file)
+    for (const part of [...cleared.map(([name]) => `photos/${name}-`), 'logo.svg', 'machu-picchu-near', 'machu-picchu-far', 'drawings/facebook', 'class="calendar"']) {
+      assert.ok(html.includes(part), `${file} has no ${part}`)
+    }
+  }
+})
+
+test('the painted figure stays in one piece in every pose', () => {
+  const poses = [KICK, STAND, ...Array.from({ length: 24 }, (_, i) => run((i * Math.PI) / 12, i / 24))]
+  for (const pose of poses) {
+    const { foot, head, torso, limbs } = shapes(pose)
+    assert.ok(foot > 30 && foot < 52, `feet at ${foot}`)
+    assert.ok(head[1] < -30)
+    assert.doesNotMatch(torso + limbs.join(''), /NaN|undefined/)
+  }
 })
 
 test('the climb is drawn as its caption says', () => {
