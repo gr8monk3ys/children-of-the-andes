@@ -31,7 +31,7 @@ const en = {
     description:
       'University volunteers spent two weeks a year teaching in San Pedro de Cajas, a weaving town in the highlands of Peru, from 2013 to 2021.',
     heroAlt: 'Two students in red and white tracksuits run past a school wall painted with sports figures.',
-    lead: 'From 2013 to 2021, university students spent two weeks a year teaching in San Pedro de Cajas, a weaving town in the highlands of Peru.',
+    lead: 'Between 2013 and 2021, university students came for two weeks a year to teach in San Pedro de Cajas, a weaving town in the highlands of Peru.',
     taught: {
       title: 'What volunteers taught',
       text: 'Primary and secondary students got help in four subjects, with university in view. Their parents came to free health workshops.',
@@ -149,7 +149,7 @@ const es = {
     description:
       'De 2013 a 2021, voluntarios universitarios enseñaron dos semanas al año en San Pedro de Cajas, un pueblo de tejedores en la sierra del Perú.',
     heroAlt: 'Dos alumnos con buzo rojo y blanco corren junto al muro de un colegio pintado con figuras de deportes.',
-    lead: 'De 2013 a 2021, estudiantes universitarios enseñaron dos semanas al año en San Pedro de Cajas, un pueblo de tejedores en la sierra del Perú.',
+    lead: 'Entre 2013 y 2021, estudiantes universitarios vinieron dos semanas al año a enseñar en San Pedro de Cajas, un pueblo de tejedores en la sierra del Perú.',
     taught: {
       title: 'Qué enseñaron',
       text: 'Los alumnos de primaria y secundaria recibieron apoyo en cuatro materias, con la universidad como meta. Para sus padres hubo talleres gratuitos de salud.',

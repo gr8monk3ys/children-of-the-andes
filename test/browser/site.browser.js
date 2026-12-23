@@ -88,7 +88,7 @@ test('the drawn wall lines up with the photographed one', async () => {
 
 test('the slider walks from Lima to the town', async () => {
   const { page } = await open('')
-  const read = () => page.locator('#read').innerText()
+  const read = async () => (await page.locator('#read').innerText()).replace(/\s+/g, ' ')
   assert.match(await read(), /156 km from Lima\s+4,014 m above the sea/)
   await page.locator('#km').focus()
   await page.keyboard.press('Home')

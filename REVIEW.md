@@ -9,7 +9,8 @@ Report a finding as Important only when it is one of these:
 - A bug that changes what a user or caller gets: wrong output, a crash, lost or corrupted data.
 - A security problem: a secret in code or logs, missing validation or auth at a trust boundary, injection.
 - Behaviour that changed with no test covering it, or a test weakened, skipped or deleted to get green.
-- A change that breaks this repo's check (the `link-check` job in `.github/workflows/ci.yml`: every local `href`, `src` and `url()` in `index.html`, `map.html` and `css/style.css` must resolve) or a rule in `CLAUDE.md`.
+- A change that breaks `npm test` or `npm run test:browser`, or a rule in `CLAUDE.md`.
+- A photo, address, claim or download that `docs/adr/0001-what-the-site-may-show.md` keeps off the site.
 
 Everything else is a nit.
 
@@ -21,8 +22,8 @@ At most 3 nits per review, each prefixed `nit:`. If there are more, add one line
 
 Do not review, and do not count toward any finding:
 
-- Lockfiles: none (no package manager, everything loads from a CDN)
-- Generated or vendored files: `css/style.css` (compiled from `css/style.scss`; review the `.scss`), `assets/` (photos and logos), `docs/screenshot.png`
+- `package-lock.json`
+- `src/logo.js` (traced), `src/profile.json` (made by `scripts/profile.py`), `public/` (photos and fonts), `docs/screenshot.webp`
 
 ## Evidence
 

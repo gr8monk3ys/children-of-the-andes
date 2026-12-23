@@ -277,7 +277,7 @@ nav a {
   .lead p {
     width: auto;
     margin: 0;
-    font-size: clamp(1.25rem, 1.5vw, 1.75rem);
+    font-size: clamp(1.15rem, 1.4vw, 1.75rem);
   }
 }
 
@@ -343,6 +343,10 @@ nav a {
   .taught li {
     font-size: clamp(1.2rem, 2vw, 2rem);
     padding-block: clamp(1.75rem, 3.5vw, 3.5rem);
+  }
+  /* Room for two lines, so every disc hangs at the same height. */
+  .taught li span {
+    min-height: 2em;
   }
 }
 @media (min-width: 75rem) {
