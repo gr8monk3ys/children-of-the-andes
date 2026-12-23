@@ -855,8 +855,8 @@ input[type='range']::-moz-range-thumb {
 }
 .landing {
   display: block;
-  width: 6rem;
-  margin-top: 2.5rem;
+  width: 4.5rem;
+  margin-top: 2rem;
   overflow: visible;
 }
 .landing .disc {
@@ -870,6 +870,7 @@ input[type='range']::-moz-range-thumb {
 @media (min-width: 40rem) {
   .landing {
     position: absolute;
+    width: 6rem;
     right: clamp(1.25rem, 4vw, 4rem);
     bottom: clamp(2.5rem, 6vw, 5.5rem);
   }
