@@ -32,6 +32,11 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - if: always()
+        run: |
+          git fetch -q --depth 1 origin b3a14665051cec8d7a6b1e94c20b3a721ad38261
+          git worktree add -q /tmp/old FETCH_HEAD && (cd /tmp/old && node build.js && node -e "import('./test/browser/server.js').then(async m=>{const s=await m.serve();require('fs').writeFileSync('/tmp/oldurl',s.url)})" &) ; sleep 4
+          node build.js && OLD=$(cat /tmp/oldurl) node test/browser/film.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:

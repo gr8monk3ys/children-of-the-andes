@@ -783,17 +783,13 @@ input[type='range']::-moz-range-thumb {
   background: var(--blue);
 }
 .write .panel {
+  position: relative;
   padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 4rem);
 }
-.write .sign {
-  display: grid;
-  place-items: center;
-  margin-top: var(--post);
-  padding: 2rem;
-  overflow: hidden;
-}
 .landing {
-  width: min(78%, 26rem);
+  display: block;
+  width: 6rem;
+  margin-top: 2.5rem;
   overflow: visible;
 }
 .landing .disc {
@@ -804,29 +800,19 @@ input[type='range']::-moz-range-thumb {
   fill: none;
   stroke-width: 7;
 }
-@media (min-width: 56rem) {
-  .write:not(.missing) {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: var(--post);
-  }
-  .write .sign {
-    margin-top: 0;
+@media (min-width: 40rem) {
+  .landing {
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 4rem);
+    bottom: clamp(2.5rem, 6vw, 5.5rem);
   }
 }
-/* The last panel of the wall: the drawing from the first version */
+/* The last panel of the wall: the town, drawn like the first version's drawing */
 .write .peak {
-  position: relative;
-  grid-column: 1 / -1;
   height: max(38vw, 15rem);
   margin-top: var(--post);
   padding: 0;
   overflow: hidden;
-}
-@media (min-width: 56rem) {
-  .write .peak {
-    margin-top: 0;
-  }
 }
 .peak img {
   position: absolute;
@@ -1221,20 +1207,6 @@ input:invalid {
   .again .sways > * { animation: sway-again 0.7s ease-in-out 4 alternate; }
   .again .beats > * { animation: beat-again 0.35s ease-in-out 6 alternate; }
 
-  /* He jumps into the last circle. */
-  .moving [data-in='land']:not(.in) .landing > * {
-    opacity: 0;
-  }
-  .in .lands {
-    transform-origin: 94px 108px;
-    animation: land 0.95s cubic-bezier(0.3, 0.1, 0.4, 1) 0.8s backwards;
-  }
-  .in .landing .ball {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: arrive 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) 1.15s backwards;
-  }
-
   /* The marked day hops along the calendar, the court lines are painted, the days land. */
   .in .day {
     animation: days 1.4s steps(5, jump-none) backwards;
@@ -1391,13 +1363,6 @@ input:invalid {
     margin: 15mm;
   }
 }
-@keyframes land {
-  0% { opacity: 0; transform: translate(-150px, 90px) rotate(-25deg); }
-  15% { opacity: 1; }
-  60% { transform: translate(-30px, -46px) rotate(8deg); }
-  100% { transform: none; }
-}
-@keyframes arrive { from { transform: translateX(-190px) rotate(-540deg); } }
 
 /* ------------------------------------------------------------------------------------------------
    The long wall. start.js sets .live on wide awake screens; wall.js moves the camera. All sizes hang on

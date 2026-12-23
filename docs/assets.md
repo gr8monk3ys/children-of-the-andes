@@ -10,7 +10,7 @@ The first version's files, all still in this repo's history at `d33aa0e`. Each o
 | `images/peru-flag.JPG` | The weavings, under the town's name. |
 | `images/llamas.jpg` | The alpacas, beside the weavings. |
 | `logos/main-logo.png` | Redrawn as a shape: top of every page, bottom of every page, tab icon. |
-| `logos/Machu-Picchu-logo.png` | The last panel of the wall, in two layers. |
+| `logos/Machu-Picchu-logo.png` | Replaced, at the owner's wish, by a drawing of San Pedro de Cajas in the same style: `public/drawings/san-pedro-*.svg`, drawn from the town photo. |
 | `logos/facebook.png` | On the button to the Facebook page. |
 | `logos/event_icon.svg` | Beside the 2020 plan. Its marked day moves along. |
 | `images/form-photo.JPG` | Waiting for permission (ADR 0001). Its place on the wall is ready. |

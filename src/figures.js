@@ -95,10 +95,10 @@ export const clouds = () => `<path class="clouds" d="M330 72h44a8 8 0 0 1 0 16h-
 export const player = () => `<svg class="player painted" viewBox="-80 -90 160 180" aria-hidden="true" focusable="false">${playerMarkup(KICK)}</svg>
           <svg class="kickball painted" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><circle r="9.5"/><path d="M-1.7-7a1.7 1.7 0 0 1 3.4 0v3.4a1.7 1.7 0 0 1-3.4 0z"/></svg>`
 
-/** The circle he ends in, on the last wall. */
+/** His circle again, small, as the sign-off on the last wall. */
 export const home = () => `<svg class="landing painted" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
             <path class="disc" pathLength="1" d="M101 7C154 6 194 46 194 99c1 53-40 94-93 94C47 194 6 153 7 100 6 47 48 8 101 7z"/>
-            <g class="lands"><g transform="translate(94 108) scale(1.32)">${playerMarkup(KICK)}</g></g>
+            <g transform="translate(94 108) scale(1.32)">${playerMarkup(KICK)}</g>
             <circle class="ball" cx="112" cy="158" r="15"/>
           </svg>`
 

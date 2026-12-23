@@ -108,7 +108,7 @@ test('photos stay light, keep their place and have a stand-in', () => {
 test('every picture of the first version has a place on both pages', () => {
   for (const file of ['index.html', 'es.html']) {
     const html = read(file)
-    for (const part of [...cleared.map(([name]) => `photos/${name}-`), 'logo.svg', 'machu-picchu-near', 'machu-picchu-far', 'drawings/facebook', 'class="calendar"']) {
+    for (const part of [...cleared.map(([name]) => `photos/${name}-`), 'logo.svg', 'san-pedro-near', 'san-pedro-far', 'drawings/facebook', 'class="calendar"']) {
       assert.ok(html.includes(part), `${file} has no ${part}`)
     }
   }

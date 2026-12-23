@@ -29,7 +29,7 @@ export const blurs = () =>
     .map(([name, { blur }]) => `.blur-${name}{background-image:url(data:image/webp;base64,${blur})}`)
     .join('\n')
 
-const drawing = (name, width, height, more = '') => `<img${more} src="drawings/${name}.webp" width="${width}" height="${height}" alt="" loading="lazy">`
+const drawing = (name, width, height, more = '') => `<img${more} src="drawings/${name}" width="${width}" height="${height}" alt="" loading="lazy">`
 
 /** Photos of students, in a row on the wall. Each shows up once photos.json says it is cleared. */
 export function pupils(t, photos = PHOTOS) {
@@ -206,13 +206,13 @@ ${climb({ ...t, lang })}
         <div class="panel">
           <h2 id="write-title">${t.write.title}</h2>
           <p>${t.write.text}</p>
-          <a class="button facebook" href="${FACEBOOK}">${drawing('facebook', 96, 96)}${t.write.action}</a>
+          <a class="button facebook" href="${FACEBOOK}">${drawing('facebook.webp', 96, 96)}${t.write.action}</a>
+          ${lastCircle()}
         </div>
-        <div class="panel sign" data-in="land">${lastCircle()}</div>
         <div class="panel peak" aria-hidden="true">
           <span class="sun"></span>
-          ${drawing('machu-picchu-far', 1525, 474, ' class="far"')}
-          ${drawing('machu-picchu-near', 1525, 474, ' class="near"')}
+          ${drawing('san-pedro-far.svg', 1525, 474, ' class="far"')}
+          ${drawing('san-pedro-near.svg', 1525, 474, ' class="near"')}
         </div>
       </section>`
   return layout({ page: 'home', t: copy, title: t.title, description: t.description, main, script: 'home.js', at })
