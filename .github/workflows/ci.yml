@@ -5,25 +5,36 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   links:
+    # The branch rules may ask for this name, so it stays.
     name: link-check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check local links and assets resolve
-        run: |
-          python3 - <<'PY'
-          import re, sys, pathlib
-          root = pathlib.Path('.')
-          missing = []
-          for f in ['index.html', 'map.html', 'css/style.css']:
-              text = pathlib.Path(f).read_text()
-              refs = re.findall(r'(?:href|src)=["\']([^"\']+)["\']', text) + re.findall(r'url\(([^)]+)\)', text)
-              for r in refs:
-                  if r.startswith(('http', '#', 'mailto:')): continue
-                  p = (pathlib.Path(f).parent / r).resolve()
-                  if not p.exists(): missing.append(f'{f}: {r}')
-          print('\n'.join(missing) or 'all local references resolve')
-          sys.exit(1 if missing else 0)
-          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  browser:
+    name: browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence
+          path: evidence
+          retention-days: 7

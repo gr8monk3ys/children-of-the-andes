@@ -1,34 +1,60 @@
 # Children of the Andes
 
-Static website for a volunteer program that brings teachers to the children of San Pedro, a remote village in Peru. Built in 24 hours at HackMerced 2019.
+The site of a volunteer program that taught children in San Pedro de Cajas, a weaving town in the highlands of
+Junín, Peru. It says what the program was, in English and Spanish, and makes math and word worksheets to print.
 
-<p align="center">
-  <img src="docs/screenshot.png" alt="Homepage: Machu Picchu illustration with the title Children of the Andes and an Apply button" width="720">
-</p>
+![The first screen: two students run past a painted school wall. The program's name is painted on the court in front of it](docs/screenshot.webp)
 
-The site is a single scrolling page (fullPage.js) with six sections: home, about, trip schedule, a Skyscanner flight-search widget, a learning section, and contact. `map.html` is a Mapbox GL view of Lima, the first stop on the trip. The **Download Modules** buttons fetch zips of English and math worksheets from this repo's [releases](https://github.com/gr8monk3ys/children-of-the-andes/releases/tag/learning-modules). They are third-party printables, so they live as release assets rather than in the tree; San Pedro has no internet, so volunteers print everything before they go.
+## Run it
 
-## Run locally
-
-There is no build step. Serve the directory with any static server:
+Needs Node 22 or later. Nothing to install.
 
 ```sh
-python3 -m http.server 8000
-open http://localhost:8000
+npm run dev            # builds dist/ and serves it on http://localhost:8000
+npm test               # words, links, privacy rules, worksheets, map geometry
 ```
 
-Everything else (Bootstrap, jQuery, fullPage.js, Mapbox GL, the Skyscanner widget) loads from a CDN, so you need to be online.
+The browser checks (accessibility, phone width, printing) need two test tools once:
 
-## Layout
+```sh
+npm ci && npx playwright install chromium
+npm run test:browser   # leaves pictures in evidence/
+```
+
+## Where things are
 
 ```
-index.html        the one-page site
-map.html          Mapbox GL map of Lima
-Script.js         fullPage.js and Typeform setup
-css/style.scss    source; style.css is the compiled output
-assets/           photos and logos
+src/content.js     every word, both languages, with the source of each fact
+src/pages.js       the pages
+src/wall.js        moves the camera and the footballer along the wall
+src/player.js      draws him from joint angles
+src/motion.js      fetches photos early and lets each picture arrive
+src/films.js       puts YouTube's player in when someone presses play
+src/photos.json    every photo, its sizes, and whether it is cleared to show
+src/figures.js     the five painted figures
+src/worksheet.js   makes the sheets (shared by the browser and the tests)
+src/climb.js       draws the ground from Lima to the town
+public/            photos, drawings and fonts, copied as they are
+scripts/photos.py  makes every photo size from the originals in this repo's history
+build.js           writes dist/
 ```
+
+`docs/assets.md` says where each picture went. `docs/plans/` holds the plan behind the redesign and `docs/adr/` what may be shown and why. Read
+`docs/adr/0001-what-the-site-may-show.md` before adding a photo or a download.
+
+## Publish it
+
+Any static host works, at the root of its own domain or subdomain. `vercel.json` holds the settings for Vercel.
+
+| Setting | What it does |
+|---|---|
+| `SITE_URL` | The site's own address, like `https://name.example.com`. Fills the canonical, language and share tags, `sitemap.xml` and `robots.txt`. Until it is set, search engines are told to stay out. |
+| `TEACHER_URL` | Sarahy's site for teachers. Puts a link to it at the bottom of every page. No link until it is set. |
+
+`docs/go-live.md` has the steps, from the Vercel project to the DNS record.
 
 ## Credits
 
-Lorenzo Scaturchio, Paulo, and Jet, for HackMerced 2019. Worksheets in the release zips come from third-party sources. MIT licensed (see `LICENSE`).
+Lorenzo Scaturchio, Paulo and Jet, first built at HackMerced in March 2020. MIT licensed (see `LICENSE`); the
+photos belong to the program. Fonts: Londrina Solid and Andika, SIL Open Font License. Ground heights: Terrain
+Tiles on AWS Open Data.

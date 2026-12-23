@@ -1,0 +1,18 @@
+{
+  "name": "children-of-the-andes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js && python3 -m http.server 8000 --directory dist",
+    "test": "node build.js && node --test test/*.test.js",
+    "test:browser": "node build.js && node --test test/browser/*.browser.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}

@@ -1,0 +1,1913 @@
+/* The page is the schoolyard wall in the first photo: plaster panels in a blue
+   frame, coral figures on cream discs, a grey footing and sunlit concrete. */
+
+@font-face {
+  font-family: 'Londrina Solid';
+  src: url('fonts/londrina-solid.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Andika;
+  src: url('fonts/andika.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Andika;
+  font-weight: 700;
+  src: url('fonts/andika-bold.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --blue: #1273be;
+  --night: #0c4a82;
+  --plaster: #e3e7ea;
+  --footing: #7d7e7e;
+  --floor: #dedad3;
+  --coral: #d4647c;
+  --cream: #e6d3ab;
+  --red: #c8202c;
+  --flag: #d91023;
+  --ink: #14264f;
+  --post: clamp(0.9rem, 2.2vw, 2rem);
+  --side: clamp(1.25rem, 5vw, 5rem);
+  --bar: 4.25rem;
+  /* Height of the first screen's wall on wide screens. */
+  --h: clamp(28rem, 47vw, 47rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--floor);
+  color: var(--ink);
+  font: 1.125rem/1.6 Andika, 'Trebuchet MS', sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+h1,
+h2,
+.figure text {
+  font-family: 'Londrina Solid', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+}
+h1,
+h2 {
+  line-height: 0.95;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(3.4rem, 8vw, 7.75rem);
+  letter-spacing: -0.005em;
+}
+h2 + p {
+  margin-top: 1rem;
+}
+p {
+  max-width: 34em;
+}
+p + p {
+  margin-top: 0.8em;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+/* A photo sits on a blurred stand-in of itself until its file is here. */
+.photo {
+  display: block;
+  overflow: hidden;
+  background: 50% / 100% 100% no-repeat;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.09em;
+}
+a:hover {
+  text-decoration-thickness: 0.18em;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.wide {
+  width: min(100% - 2 * var(--side), 78rem);
+  margin-inline: auto;
+}
+.small {
+  font-size: 1rem;
+}
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem 0.8rem;
+  border: 0;
+  background: var(--red);
+  color: #fff;
+  font: 700 1.125rem/1.3 Andika, 'Trebuchet MS', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--ink);
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background: #fff;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* Top: one quiet row that stays */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--bar);
+  padding: 0 var(--side);
+  background: #fff;
+}
+.top a {
+  text-decoration: none;
+}
+.top nav a:hover,
+.top [aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 0.18em;
+}
+.home {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font: 1.6rem/1 'Londrina Solid', 'Arial Narrow', sans-serif;
+  white-space: nowrap;
+}
+.mark {
+  width: 3.9rem;
+}
+nav {
+  display: flex;
+  gap: clamp(1.1rem, 1.9vw, 1.75rem);
+  white-space: nowrap;
+}
+nav a {
+  padding: 0.6rem 0;
+}
+.language {
+  font-weight: 700;
+}
+@media (max-width: 55.99rem) {
+  /* The mark is enough up here, and the wall leads to the rest. */
+  .home span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .more {
+    display: none;
+  }
+}
+
+/* The photographed wall runs on into a drawn one. The fractions below are
+   measured on the right edge of the photo, so the two line up. */
+.hero {
+  position: relative;
+  overflow: clip;
+  background: var(--blue);
+}
+.yard img {
+  width: 100%;
+}
+.panel {
+  background: var(--plaster);
+}
+.drawn {
+  border-top: var(--post) solid var(--blue);
+}
+.drawn .panel {
+  padding: 1.5rem var(--side) 1.75rem;
+}
+.hero h1 {
+  color: var(--blue);
+  font-size: min(20.5vw, 9rem);
+  line-height: 0.86;
+}
+.hero h1 span {
+  display: block;
+}
+.drawn::after {
+  content: '';
+  display: block;
+  height: 2.5rem;
+  background: linear-gradient(var(--footing) 48%, #6f6f6e 48% 52%, #777877 52%);
+}
+@media (min-width: 56rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    height: var(--h);
+  }
+  .yard img {
+    width: auto;
+    height: var(--h);
+    max-width: none;
+    aspect-ratio: 1326 / 1027;
+  }
+  .drawn {
+    border: 0;
+    padding-top: calc(var(--h) * 0.303);
+    padding-left: calc(var(--h) * 0.05);
+    background:
+      linear-gradient(#1468ad, #1468ad) 0 calc(var(--h) * 0.271) / 100% calc(var(--h) * 0.424) no-repeat,
+      linear-gradient(#c6cee0, #cfd5e6 8%, #c2c8dc 27%, #bdb7ae 77%, #cfcac3 81%, #dedad3 90%);
+  }
+  .drawn .panel {
+    display: grid;
+    align-items: center;
+    height: calc(var(--h) * 0.392);
+    padding: 0 var(--post);
+    container-type: size;
+  }
+  .hero h1 {
+    font-size: min(20cqw, 47cqh);
+  }
+  .drawn::after {
+    height: calc(var(--h) * 0.079);
+    margin-left: calc(var(--h) * -0.05);
+  }
+}
+
+/* Concrete */
+.lead {
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+}
+.lead p {
+  font-size: clamp(1.45rem, 2.7vw, 2.35rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.lead p {
+  max-width: 62rem;
+}
+@media (min-width: 80rem) {
+  /* The sentence stands on the drawn concrete, under the name. */
+  .lead {
+    display: grid;
+    align-items: center;
+    height: calc(var(--h) * 0.225);
+    margin-top: calc(var(--h) * -0.225);
+    margin-left: calc(var(--h) * 1326 / 1027);
+    padding: 0 var(--side) 0 calc(var(--h) * 0.05 + var(--post));
+  }
+  .lead p {
+    width: auto;
+    margin: 0;
+    font-size: clamp(1.15rem, 1.4vw, 1.75rem);
+  }
+}
+
+/* One long wall, a figure in every panel */
+.taught {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  gap: var(--post);
+  padding: var(--post) 0 0;
+  background: var(--blue);
+  border-bottom: clamp(2.5rem, 5vw, 4.5rem) solid var(--footing);
+}
+.say {
+  padding: 2.5rem var(--side);
+}
+.taught h2 {
+  color: var(--night);
+}
+.taught ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--post);
+}
+.taught li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.75rem;
+  padding: 1.75rem 0.5rem 1.5rem;
+  font: 1.75rem/1 'Londrina Solid', 'Arial Narrow', sans-serif;
+  text-align: center;
+}
+.taught li:last-child {
+  grid-column: 1 / -1;
+}
+.figure {
+  width: min(84%, 14rem);
+}
+.disc {
+  fill: var(--cream);
+  stroke: var(--coral);
+  stroke-width: 11;
+}
+.paint {
+  fill: var(--coral);
+}
+.bar {
+  fill: none;
+  stroke: var(--coral);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Photos of students, when they are cleared: framed by the same posts */
+.pupils {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 22%)), 1fr));
+  gap: var(--post);
+}
+.pupils img {
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 30rem;
+  object-fit: cover;
+}
+.figure text {
+  font-size: 30px;
+  text-anchor: middle;
+}
+@media (min-width: 40rem) {
+  .taught ul {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .taught li:last-child {
+    grid-column: auto;
+  }
+  .taught li {
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    padding-block: clamp(1.75rem, 3.5vw, 3.5rem);
+  }
+  /* Room for two lines, so every disc hangs at the same height. */
+  .taught li span {
+    min-height: 2em;
+  }
+}
+@media (min-width: 75rem) {
+  .taught {
+    grid-template-columns: 25% 1fr;
+  }
+  .say {
+    padding: 2.5rem var(--post) 2.5rem var(--side);
+    align-content: center;
+  }
+  .taught h2 {
+    font-size: 3.9rem;
+  }
+  .people h2 {
+    font-size: 5.5rem;
+  }
+}
+
+/* People */
+.people {
+  background: var(--cream);
+}
+.people > div {
+  padding: 2.5rem var(--side) 3.5rem;
+}
+@media (min-width: 56rem) {
+  .people {
+    display: grid;
+    grid-template-columns: 66fr 34fr;
+  }
+  .people img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .people > div {
+    align-self: center;
+    padding: 2rem var(--side) 2rem clamp(1.5rem, 3vw, 3rem);
+  }
+}
+
+/* Town. The same photo twice: the upper copy is cut along the hills, so the sky can move behind them. */
+.scene {
+  max-height: 92vh;
+  overflow: hidden;
+}
+/* Shade under the town's name */
+.depth::after {
+  content: '';
+  position: absolute;
+  inset: 60% 0 0;
+  background: linear-gradient(#1b260000, #1b2600a6);
+}
+.depth {
+  position: relative;
+  margin-top: min(0px, (92vh - 100vw * 1067 / 1600) * 0.7);
+}
+.depth img {
+  width: 100%;
+}
+.depth .photo img {
+  transform-origin: 50% 0;
+}
+.land {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 37.21%, 1.6% 37.58%, 3.1% 37.77%, 4.7% 38.05%, 6.3% 38.24%, 7.8% 38.33%, 9.4% 38.61%, 10.9% 38.61%, 12.5% 38.61%, 14.1% 38.8%, 15.6% 38.99%, 17.2% 38.99%, 18.8% 38.99%, 20.3% 39.18%, 21.9% 39.18%, 23.5% 38.89%, 25% 39.93%, 26.6% 40.21%, 28.1% 40.49%, 29.7% 40.86%, 31.3% 41.24%, 32.8% 42.08%, 34.4% 42.36%, 36% 42.46%, 37.5% 42.92%, 39.1% 43.39%, 40.7% 43.02%, 42.2% 43.21%, 43.8% 43.49%, 45.3% 43.58%, 46.9% 43.49%, 48.5% 43.77%, 50% 44.24%, 51.6% 44.42%, 53.2% 44.7%, 54.7% 45.17%, 56.3% 45.74%, 57.8% 46.11%, 59.4% 46.3%, 61% 46.3%, 62.5% 46.3%, 64.1% 46.67%, 65.7% 46.86%, 67.2% 46.77%, 68.8% 46.77%, 70.4% 46.95%, 71.9% 47.24%, 73.5% 47.33%, 75% 47.8%, 76.6% 48.17%, 78.2% 49.2%, 79.7% 49.2%, 81.3% 48.92%, 82.9% 49.2%, 84.4% 49.2%, 86% 50.8%, 87.6% 49.67%, 89.1% 49.86%, 90.7% 50.14%, 92.2% 50.52%, 93.8% 50.61%, 95.4% 51.27%, 96.9% 52.01%, 98.5% 51.92%, 100% 51.92%, 100% 100%, 0 100%);
+}
+.town {
+  display: flow-root;
+  position: relative;
+  z-index: 1;
+  background: #fff;
+}
+/* The town's name stands on the grass of its own photo. */
+.town h2 {
+  /* Two lines on a phone, one on a computer. */
+  max-width: 5.4em;
+  margin-top: -1.86em;
+  padding-inline: var(--side);
+  color: #fff;
+  font-size: 19.5vw;
+  line-height: 0.86;
+}
+@media (min-width: 56rem) {
+  .town h2 {
+    max-width: none;
+    margin-top: -1.06em;
+    font-size: min(11.9vw, 14rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+.town-text {
+  display: grid;
+  gap: 2.5rem;
+  padding: 2.5rem var(--side) 0;
+}
+.town-text p {
+  font-size: clamp(1.45rem, 2.3vw, 2.1rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.town-text img {
+  width: 100%;
+}
+.town-text .blur-weavings {
+  margin-right: calc(-1 * var(--side));
+}
+.town-text .blur-alpacas {
+  width: 78%;
+}
+@media (min-width: 56rem) {
+  .town-text {
+    grid-template-columns: 34fr 66fr;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    padding-top: 5rem;
+  }
+  .town-text > div {
+    grid-column: 1;
+  }
+  .town-text .blur-weavings {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .town-text .blur-alpacas {
+    width: auto;
+    margin-top: 1rem;
+  }
+}
+
+/* The way up */
+.climb {
+  background: var(--night);
+  color: #fff;
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+  --at: 1;
+}
+.climb :focus-visible {
+  outline-color: #fff;
+}
+.range {
+  overflow: hidden;
+  container-type: inline-size;
+}
+.range svg {
+  display: block;
+  width: max(100%, 56rem);
+  /* On a narrow screen the drawing is wider than its window and follows the walker. */
+  transform: translateX(calc(var(--at) * (100cqw - max(100cqw, 56rem))));
+}
+.ground {
+  fill: var(--cream);
+}
+.place path {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+.place text {
+  fill: #fff;
+  font: 26px 'Londrina Solid', 'Arial Narrow', sans-serif;
+}
+.trail {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.walker {
+  fill: #fff;
+}
+.step {
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.pack {
+  fill: var(--coral);
+}
+.deep {
+  fill: var(--cream);
+}
+.clouds,
+.condor,
+.iris,
+.empty,
+.player,
+.kickball {
+  display: none;
+}
+/* The painted footballer, wherever he is */
+.painted {
+  overflow: visible;
+  fill: #d8627c;
+  stroke: #d8627c;
+  stroke-width: 0;
+}
+.painted .limb {
+  fill: none;
+  stroke-width: 9.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.painted .torso {
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.kickball circle {
+  fill: none;
+  stroke-width: 4;
+}
+.climb-read {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1.75rem clamp(3rem, 6vw, 5rem);
+}
+.climb-read output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.5rem;
+}
+.climb-read b {
+  display: block;
+  font: clamp(2.6rem, 5vw, 4rem) / 1.1 'Londrina Solid', 'Arial Narrow', sans-serif;
+}
+.climb-read .small {
+  max-width: 46em;
+}
+input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  background: var(--blue);
+}
+input[type='range']::-moz-range-track {
+  height: 0.5rem;
+  background: var(--blue);
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.625rem;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--red);
+}
+input[type='range']::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+/* The plan: lanes painted on the court */
+.plan {
+  padding-block: clamp(4rem, 9vw, 8.5rem);
+}
+.calendar {
+  float: right;
+  width: clamp(4.5rem, 11vw, 9rem);
+  fill: var(--ink);
+}
+.calendar .day {
+  fill: var(--red);
+}
+/* The painted lines are their own shapes, so they can be painted on. */
+.plan ol {
+  clear: right;
+  margin-top: 2.25rem;
+}
+.plan li::before,
+.plan li:last-child::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  background: #fff;
+}
+.plan li::before {
+  top: 0;
+  width: 100%;
+  height: 6px;
+  transform-origin: 0 0;
+}
+.plan li:last-child::after {
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  transform-origin: 0 0;
+}
+.plan li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  padding: 1rem 0 0.9rem;
+}
+.plan time b {
+  display: inline-block;
+  font: 3rem/1 'Londrina Solid', 'Arial Narrow', sans-serif;
+  color: var(--red);
+}
+@media (min-width: 56rem) {
+  .plan ol {
+    display: grid;
+    grid-template-columns: 9fr 17fr 12fr 12fr 13fr;
+  }
+  .plan li {
+    display: block;
+    padding: 0.25rem 1.5rem 4rem 1.6rem;
+  }
+  .plan li::before,
+  .plan li:last-child::after {
+    top: 0;
+    width: 6px;
+    height: 100%;
+  }
+  .plan li:last-child::after {
+    left: auto;
+    right: 0;
+  }
+  .plan time {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .plan time b {
+    display: block;
+    font-size: clamp(5rem, 9vw, 8.5rem);
+  }
+  .plan li span {
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+}
+
+/* Worksheets, from the front page */
+.make {
+  background: var(--red);
+  color: #fff;
+  overflow: hidden;
+}
+.make :focus-visible {
+  outline-color: #fff;
+}
+.make .wide {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3rem, 6vw, 5.5rem) 0;
+}
+.make .button {
+  margin-top: 1.75rem;
+  background: #fff;
+  color: var(--ink);
+}
+.make .button:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.scrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem 2rem;
+  align-content: start;
+  margin-bottom: -2rem;
+  padding: 2.25rem 2rem 4rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  transform: rotate(-2deg);
+}
+.scrap span {
+  display: flex;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+.scrap b {
+  flex: 1;
+  border-bottom: 2px solid #9aa3b5;
+  color: var(--blue);
+  text-align: center;
+}
+@media (min-width: 56rem) {
+  .make .wide {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+  .make .wide > div:first-child {
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* The videos: two panels of the last wall. Each turns into the player when it is pressed. */
+.films {
+  display: grid;
+  gap: var(--post);
+  padding: var(--post);
+  background: var(--blue);
+}
+.films .panel:first-child {
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 4rem);
+}
+.films h2 {
+  color: var(--night);
+}
+.film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+.film > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.film a {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: clamp(1rem, 2vw, 1.75rem) clamp(1.25rem, 2.4vw, 2.25rem);
+  color: var(--night);
+  text-decoration: none;
+}
+.film b {
+  font: 400 clamp(2.5rem, 5vw, 5rem) / 0.8 'Londrina Solid', sans-serif;
+}
+.play {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 34%;
+  translate: -50% -50%;
+  overflow: visible;
+  transition: scale 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.film a:hover .play {
+  scale: 1.06;
+}
+.play .disc {
+  fill: var(--flag);
+  stroke: var(--flag);
+  stroke-width: 4;
+}
+.play .paint {
+  fill: #fff;
+}
+.skip-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (min-width: 40rem) {
+  .films {
+    grid-template-columns: 1fr 1fr;
+  }
+  .films .panel:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Write to us: where the wall ends, in the red, white and red of Peru's flag */
+.flag {
+  --band: clamp(1.5rem, 24vw - 4rem, 20rem);
+  display: grid;
+  align-items: end;
+  padding: 0 calc(var(--band) + clamp(1.25rem, 4vw, 4rem));
+  background: linear-gradient(90deg, var(--flag) var(--band), #fff var(--band) calc(100% - var(--band)), var(--flag) calc(100% - var(--band)));
+}
+.flag .center {
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+}
+.flag h2 {
+  color: var(--flag);
+  font-size: clamp(3.2rem, 6.4vw, 6.5rem);
+}
+.church {
+  width: min(100%, 22rem);
+  justify-self: center;
+}
+@media (min-width: 56rem) {
+  .flag {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .church {
+    width: min(100%, 27rem);
+    height: auto;
+    justify-self: end;
+  }
+}
+.facebook {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  background: var(--flag);
+}
+/* The white f of the logo, on the red of the button */
+.facebook img {
+  width: 2.25rem;
+  filter: grayscale(1) contrast(5);
+  mix-blend-mode: screen;
+}
+
+/* The town at the end of the day. --view is the height of the drawing, and the sun sits on its ridge. */
+.dusk {
+  --view: max(36.6vw, 20rem);
+  --x: calc(73% - var(--view) * 0.437);
+  position: relative;
+  height: calc(var(--view) * 1.62);
+  overflow: hidden;
+  background: radial-gradient(
+    circle at var(--x) calc(100% - var(--view) * 0.93),
+    #ffe99a 0,
+    #ffc94a calc(var(--view) * 0.22),
+    #ff9a2b calc(var(--view) * 0.42),
+    #f0501f calc(var(--view) * 0.74),
+    var(--flag) calc(var(--view) * 1.1),
+    #a80c1e calc(var(--view) * 1.7)
+  );
+}
+.dusk::before,
+footer.earth::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: clamp(1.75rem, 3.4vw, 3rem);
+  background: url('drawings/weaving.svg') center / auto 100% repeat-x;
+}
+.view img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--view);
+  object-fit: cover;
+  object-position: 73% 100%;
+}
+.glow {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: calc(var(--view) * 0.62);
+}
+.sun {
+  position: absolute;
+  bottom: calc(var(--view) * 0.8);
+  left: var(--x);
+  width: calc(var(--view) * 0.28);
+  aspect-ratio: 1;
+  margin-left: calc(var(--view) * -0.14);
+  will-change: transform;
+  border-radius: 50%;
+  background: radial-gradient(#fff 30%, #fff8dc 55%, #ffe27a);
+  box-shadow:
+    0 0 calc(var(--view) * 0.06) calc(var(--view) * 0.02) #fff0b4,
+    0 0 calc(var(--view) * 0.26) calc(var(--view) * 0.1) rgb(255 208 92 / 0.75);
+}
+/* Its rays */
+.sun::before {
+  content: '';
+  position: absolute;
+  inset: -260%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(transparent 0, rgb(255 240 180 / 0.36) 3deg 5deg, transparent 9deg 15deg, rgb(255 240 180 / 0.22) 18deg 19deg, transparent 23deg 30deg);
+  mask: radial-gradient(closest-side, transparent 15.5%, #000 17%, transparent);
+}
+.missing {
+  padding: var(--post);
+  background: var(--blue);
+}
+.missing .panel {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 4rem);
+}
+@media (min-width: 56rem) {
+  .missing .panel {
+    grid-template-columns: 1fr 1fr;
+  }
+  .missing h1 {
+    grid-column: 1 / -1;
+  }
+}
+.missing h1 {
+  color: var(--blue);
+  font-size: clamp(6rem, 20vw, 14rem);
+}
+footer {
+  padding: 1.75rem var(--side) 2rem;
+  background: #5f6060;
+  color: #fff;
+  font-size: 1rem;
+}
+/* On the first page the footer is the earth below the town. */
+footer.earth {
+  position: relative;
+  padding-top: calc(clamp(1.75rem, 3.4vw, 3rem) + 1.75rem);
+  background: #6d0a16;
+}
+footer :focus-visible {
+  outline-color: #fff;
+}
+footer p {
+  max-width: none;
+}
+footer .mark {
+  width: 6rem;
+  margin-bottom: 1rem;
+  filter: brightness(0) invert(1);
+}
+footer p + p {
+  margin-top: 0.25rem;
+}
+
+/* The worksheet maker */
+.maker {
+  display: grid;
+  gap: var(--post);
+  padding: var(--post);
+  background: var(--blue);
+}
+.maker form {
+  padding: 2rem clamp(1.25rem, 3vw, 2.5rem) 2.5rem;
+}
+.maker h1 {
+  font-size: clamp(2.6rem, 4.4vw, 3.75rem);
+  color: var(--night);
+}
+.maker h1 + p {
+  margin: 1rem 0 1.5rem;
+}
+.field {
+  margin-bottom: 1.1rem;
+}
+.field[hidden] {
+  display: none;
+}
+.field label {
+  display: block;
+  font-weight: 700;
+}
+select,
+input[type='number'],
+#another {
+  min-height: 3rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+select {
+  width: 100%;
+  padding: 0 0.6rem;
+}
+.number {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0 0.75rem;
+}
+.number label {
+  grid-column: 1 / -1;
+}
+input[type='number'] {
+  width: 100%;
+  padding: 0 0.6rem;
+}
+input:invalid {
+  border-color: var(--red);
+}
+#another {
+  padding: 0 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+#another:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  margin-bottom: 1.25rem;
+}
+.tick input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+.maker .button {
+  width: 100%;
+}
+.notice:empty {
+  display: none;
+}
+.notice {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+.desk {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  justify-items: center;
+  padding: clamp(0.75rem, 3vw, 3rem);
+  background: var(--floor);
+}
+@media (min-width: 64rem) {
+  .maker {
+    grid-template-columns: 25rem 1fr;
+    align-items: stretch;
+  }
+}
+
+/* A sheet of paper. Sizes follow its width, so the screen shows what prints. */
+.paper {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 48rem);
+  aspect-ratio: 8.5 / 11;
+  padding: 7%;
+  background: #fff;
+  color: #000;
+  container-type: inline-size;
+}
+.paper > * {
+  font-size: 2.6cqw;
+}
+.paper header {
+  display: flex;
+  gap: 5cqw;
+}
+.paper .blank {
+  display: flex;
+  flex: 2;
+  align-items: end;
+  gap: 1.5cqw;
+  max-width: none;
+  margin: 0;
+}
+.paper .date {
+  flex: 1;
+}
+.paper .blank::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1.5px solid #000;
+}
+.paper h2 {
+  margin: 4cqw 0 3.5cqw;
+  font-size: 5cqw;
+}
+.paper header h2 {
+  margin-top: 0;
+}
+.sums {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  counter-reset: n;
+}
+.sums li,
+.word-rows li {
+  counter-increment: n;
+}
+.sums li {
+  display: flex;
+  gap: 1.5cqw;
+}
+.sums li::before,
+.word-rows li::before {
+  content: counter(n) '.';
+  flex: none;
+  width: 3.5cqw;
+  color: #555;
+  font-size: 2cqw;
+  line-height: 1.9;
+}
+.sum {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  min-width: 11cqw;
+  font-size: 4cqw;
+  line-height: 1.3;
+}
+.sum .last {
+  width: 100%;
+  border-bottom: 2px solid #000;
+  text-align: right;
+}
+.sum .result {
+  min-height: 1.3em;
+  font-weight: 700;
+}
+.across {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(10, 1fr);
+}
+.across .sum {
+  display: flex;
+  align-items: start;
+  gap: 1.5cqw;
+}
+.across .result {
+  width: 14cqw;
+  height: 1.3em;
+  border-bottom: 1.5px solid #000;
+}
+.word-rows {
+  display: grid;
+  flex: 1;
+  counter-reset: n;
+}
+.word-rows li {
+  display: grid;
+  grid-template-columns: 5cqw 30cqw 1fr;
+  align-items: end;
+  padding-bottom: 1.5cqw;
+  font-size: 3.4cqw;
+}
+.word-rows .rule {
+  align-self: stretch;
+  border-bottom: 1.5px solid #000;
+}
+.word-rows .answer {
+  font-weight: 700;
+}
+.bank {
+  margin-top: 4cqw;
+  padding: 2.5cqw 3cqw;
+  border: 1.5px solid #000;
+}
+.bank p {
+  max-width: none;
+  font-size: 2.8cqw;
+}
+.bank h3 {
+  font-size: 2.4cqw;
+}
+.paper footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 3cqw 0 0;
+  background: none;
+  color: #444;
+  font-size: 1.9cqw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Motion. Three rules: nothing here runs for a reader who asked for less, or on paper; nothing moves by
+   itself for more than five seconds; and only pictures are ever hidden, only while motion.js is running. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero h1 span {
+    animation: brush 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.2s backwards;
+  }
+  .hero h1 span + span {
+    animation-delay: 0.75s;
+  }
+
+  /* Photos: hidden over their stand-ins, then painted, woven or raised. */
+  .moving .photo[data-in]:not(.in) img {
+    opacity: 0;
+  }
+  .in[data-in='paint'] img {
+    --stroke: linear-gradient(#000 0 0) no-repeat;
+    mask: var(--stroke) 0 0 / 100% 34%, var(--stroke) 100% 50% / 100% 34%, var(--stroke) 0 100% / 100% 34%;
+    animation: roller 1.15s cubic-bezier(0.45, 0, 0.35, 1) backwards;
+  }
+  .in[data-in='weave'] img {
+    mask:
+      repeating-linear-gradient(90deg, #000 0 14px, #0000 14px 28px) 0 100% / 100% 100% no-repeat,
+      repeating-linear-gradient(90deg, #000 0 1px, #0000 1px 13px, #000 13px 28px) 0 0 / 100% 100% no-repeat;
+    animation: weave 1.6s cubic-bezier(0.4, 0, 0.3, 1) backwards;
+  }
+  .in[data-in='rise'] img {
+    animation: rise 1.1s cubic-bezier(0.2, 1.25, 0.4, 1) backwards;
+  }
+
+  /* Figures: the ring is drawn, the figure painted part by part, then it moves for a moment. */
+  .moving [data-in='figure']:not(.in) .paint,
+  .moving [data-in='figure']:not(.in) .disc {
+    opacity: 0;
+  }
+  .in .disc {
+    stroke-dasharray: 1.02;
+    animation: ring 1s ease-in-out backwards;
+  }
+  .in .paint > * {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dab 0.3s ease-out backwards;
+  }
+  .in .paint > :nth-child(1) { animation-delay: 0.7s; }
+  .in .paint > :nth-child(2) { animation-delay: 0.78s; }
+  .in .paint > :nth-child(3) { animation-delay: 0.86s; }
+  .in .paint > :nth-child(4) { animation-delay: 0.94s; }
+  .in .paint > :nth-child(5) { animation-delay: 1.02s; }
+  .in .paint > :nth-child(6) { animation-delay: 1.1s; }
+  .in .paint > :nth-child(7) { animation-delay: 1.18s; }
+  .in .paint > :nth-child(8) { animation-delay: 1.26s; }
+  .in .paint > :nth-child(n + 9) { animation-delay: 1.34s; }
+  .waves > *,
+  .sways,
+  .beats > * {
+    transform-box: fill-box;
+    transform-origin: 0 0;
+  }
+  .waves.left > * {
+    transform-origin: 100% 0;
+  }
+  .paint > .sways {
+    transform-origin: 50% 100%;
+  }
+  .beats > * {
+    transform-origin: center;
+  }
+  .in .waves > * { animation: wave 0.4s ease-in-out 1.7s 6 alternate; }
+  .in .left > * { animation-name: wave-left; }
+  .in .sways > * { transform-box: view-box; transform-origin: 129px 98px; animation: sway 0.7s ease-in-out 1.7s 4 alternate; }
+  .in .beats > * { animation: beat 0.35s ease-in-out 1.7s 6 alternate; }
+  .again .waves > * { animation: wave-again 0.4s ease-in-out 6 alternate; }
+  .again .left > * { animation-name: wave-left-again; }
+  .again .sways > * { animation: sway-again 0.7s ease-in-out 4 alternate; }
+  .again .beats > * { animation: beat-again 0.35s ease-in-out 6 alternate; }
+
+  /* The marked day hops along the calendar, the court lines are painted, the days land. */
+  .in .day {
+    animation: days 1.4s steps(5, jump-none) backwards;
+  }
+  .moving [data-in='lanes']:not(.in) li::before,
+  .moving [data-in='lanes']:not(.in) li::after {
+    opacity: 0;
+  }
+  [data-in='lanes'].in li::before,
+  [data-in='lanes'].in li::after {
+    animation: across 0.6s ease-out calc(var(--i, 0) * 0.15s) backwards;
+  }
+  [data-in='lanes'].in time b {
+    animation: hop 0.5s ease-out calc(var(--i, 0) * 0.15s + 0.25s);
+  }
+  .plan li:nth-child(2) { --i: 1; }
+  .plan li:nth-child(3) { --i: 2; }
+  .plan li:nth-child(4) { --i: 3; }
+  .plan li:nth-child(5) { --i: 4; }
+  @media (min-width: 56rem) {
+    [data-in='lanes'].in li::before,
+    [data-in='lanes'].in li::after {
+      animation-name: down;
+    }
+  }
+
+  /* The sheet slides up and someone solves it. */
+  .moving .scrap:not(.in) {
+    opacity: 0;
+  }
+  .scrap.in {
+    animation: slide 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+  .scrap.in b {
+    animation: pencil 0.3s linear backwards;
+  }
+  .scrap :nth-child(1) b { animation-delay: 0.8s; }
+  .scrap :nth-child(2) b { animation-delay: 1.2s; }
+  .scrap :nth-child(3) b { animation-delay: 1.6s; }
+  .scrap :nth-child(4) b { animation-delay: 2s; }
+  .scrap :nth-child(5) b { animation-delay: 2.4s; }
+  .scrap :nth-child(6) b { animation-delay: 2.8s; }
+  .scrap :nth-child(7) b { animation-delay: 3.2s; }
+  .scrap :nth-child(8) b { animation-delay: 3.6s; }
+
+  /* A new worksheet drops onto the desk. */
+  .desk .paper {
+    animation: drop 0.35s ease-out;
+  }
+
+  .still,
+  .still *,
+  .still *::before,
+  .still *::after {
+    animation: none !important;
+  }
+
+  /* Tied to the scroll, so they move only as fast as the reader does. No script. */
+  @supports (animation-timeline: view()) {
+    html:not(.live) .scene {
+      view-timeline: --town;
+    }
+    html:not(.live) .depth .photo img {
+      animation: depth linear both;
+      animation-timeline: --town;
+    }
+    .dusk {
+      view-timeline: --dusk;
+    }
+    .sun,
+    .view img {
+      animation: up-sun linear both;
+      animation-timeline: --dusk;
+      animation-range: entry 20% entry 100%;
+    }
+    .view img {
+      animation-name: up-view;
+    }
+  }
+}
+@keyframes brush {
+  from { clip-path: inset(-10% 100% -10% 0); }
+  to { clip-path: inset(-10% 0 -10% 0); }
+}
+@keyframes roller {
+  0% { mask-size: 0% 34%, 0% 34%, 0% 34%; }
+  40% { mask-size: 100% 34%, 0% 34%, 0% 34%; }
+  70% { mask-size: 100% 34%, 100% 34%, 0% 34%; }
+  100% { mask-size: 100% 34%, 100% 34%, 100% 34%; }
+}
+@keyframes weave {
+  from { mask-size: 100% 0%, 100% 0%; }
+}
+@keyframes rise {
+  from { transform: translateY(100%); }
+}
+@keyframes ring {
+  from { stroke-dashoffset: 1.02; fill-opacity: 0; }
+  60% { fill-opacity: 0; }
+}
+@keyframes dab {
+  from { opacity: 0; scale: 0.7; }
+}
+@keyframes wave { to { rotate: -28deg; } }
+@keyframes wave-left { to { rotate: 28deg; } }
+@keyframes sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes beat { to { scale: 1.25; } }
+@keyframes wave-again { to { rotate: -28deg; } }
+@keyframes wave-left-again { to { rotate: 28deg; } }
+@keyframes sway-again { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes beat-again { to { scale: 1.25; } }
+@keyframes days { from { transform: translateX(-5px); } }
+@keyframes across { from { transform: scaleX(0); } }
+@keyframes down { from { transform: scaleY(0); } }
+@keyframes hop { 40% { transform: translateY(-0.35em); } }
+@keyframes slide { from { transform: translateY(6rem) rotate(4deg); } }
+@keyframes pencil { from { color: transparent; } }
+@keyframes drop { from { transform: translateY(-1.5rem) rotate(-1.2deg); } }
+@keyframes depth { to { transform: scale(1.12); } }
+@keyframes up-view { from { transform: translateY(16%); } }
+@keyframes up-sun { from { transform: translateY(130%); } }
+
+@media print {
+  .on-sheets .top,
+  .on-sheets .skip,
+  .on-sheets main ~ footer,
+  .on-sheets form {
+    display: none;
+  }
+  .on-sheets,
+  .on-sheets .maker,
+  .on-sheets .desk {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+  .paper {
+    width: 100%;
+    height: 100vh;
+    aspect-ratio: auto;
+    padding: 0;
+    break-after: page;
+    break-inside: avoid;
+  }
+  .paper:last-child {
+    break-after: auto;
+  }
+  @page {
+    margin: 15mm;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+   The long wall. start.js sets .live on wide awake screens; wall.js moves the camera. All sizes hang on
+   --s, the height of the view, and --ph, the height of the schoolyard photo. The photo's own lines, as
+   parts of its height: top of the wall 0.271, plaster 0.303 to 0.695, footing to 0.774, then the court. */
+@media screen {
+  .live {
+    --s: calc(100svh - var(--bar));
+    --ph: calc(var(--s) * 0.75);
+    --cam: 0.15;
+    --post: clamp(0.9rem, 1.6vw, 1.75rem);
+    --rim: calc(var(--s) * (0.055 - var(--cam)));
+    --foot: calc(var(--ph) * 0.695);
+    --court: calc(var(--ph) * 0.774);
+    --panel: calc(var(--foot) - var(--rim) - var(--post));
+    /* The hill is drawn this wide. */
+    --hill: calc(var(--s) * 4);
+    --title: calc(var(--s) * 0.115);
+    --band: #1468ad;
+  }
+  .live .stage {
+    position: sticky;
+    top: var(--bar);
+    height: var(--s);
+    overflow: clip;
+    background: #cdd3e4;
+  }
+  .live .track {
+    display: flex;
+    width: max-content;
+    height: var(--s);
+    will-change: transform;
+  }
+  .live .track > section {
+    position: relative;
+    flex: none;
+    height: calc(var(--s) * 1.5);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: linear-gradient(#0000 var(--court), #bdb7ae 0, #cfcac3 calc(var(--court) + var(--ph) * 0.04), #dedad3 calc(var(--court) + var(--ph) * 0.13));
+    overflow: visible;
+  }
+  /* The wall and its footing, behind the panels. Under the photo too, which fades into them. */
+  .live .track > :is(.hero, .lead, .taught, .people)::before,
+  .live .track > :is(.hero, .lead, .taught, .people)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+  }
+  .live .track > :is(.hero, .lead, .taught, .people)::before {
+    top: var(--rim);
+    height: calc(var(--foot) - var(--rim));
+    background: var(--band);
+  }
+  .live .track > :is(.hero, .lead, .taught, .people)::after {
+    top: var(--foot);
+    height: calc(var(--court) - var(--foot));
+    background: linear-gradient(var(--footing) 48%, #6f6f6e 48% 52%, #777877 52%);
+  }
+
+  /* Titles, painted on the court */
+  .live [data-floor] {
+    position: absolute;
+    top: calc(var(--s) * (0.955 - var(--cam)) - var(--title));
+    left: calc(var(--post) * 2);
+    z-index: 1;
+    margin: 0;
+    color: var(--blue);
+    font-size: var(--title);
+    line-height: 1;
+    white-space: nowrap;
+    transform: perspective(38rem) rotateX(26deg);
+    transform-origin: 50% 100%;
+  }
+
+  /* 1. The yard */
+  .live .hero {
+    display: block;
+    width: calc(var(--ph) * 1326 / 1027);
+  }
+  .live .yard {
+    position: relative;
+    z-index: 1;
+  }
+  .live .yard .photo {
+    width: calc(var(--ph) * 1326 / 1027);
+    height: var(--ph);
+    /* Soft edges for the sky and the court; the wall itself meets the painted one edge to edge. */
+    mask:
+      linear-gradient(#000 88%, #0000),
+      linear-gradient(#0000 27.1%, #000 0 69.5%, #0000 0),
+      linear-gradient(90deg, #000 86%, #0000);
+    mask-composite: intersect, add;
+  }
+  .live .yard img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+  .live .empty {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: calc(var(--ph) * 1326 / 1027);
+    height: var(--ph);
+    fill: #cdbea1;
+  }
+  .live .drawn,
+  .live .drawn .panel {
+    display: contents;
+  }
+  .live .drawn::after {
+    content: none;
+  }
+  .live .hero h1 {
+    --title: min(22.6vw, var(--s) * 0.15);
+    top: auto;
+    bottom: calc(var(--s) * 0.5 + 1.1rem);
+    left: var(--side);
+    line-height: 0.86;
+  }
+
+  /* The photo's wall goes on in paint. Its plaster takes over from the photo's. */
+  .live .lead {
+    display: block;
+    width: max(118vw, 0px);
+  }
+  .live .track > :is(.hero, .lead)::before {
+    top: calc(var(--ph) * 0.271);
+    height: calc(var(--ph) * 0.424);
+  }
+  .live .track > .hero::before {
+    background: linear-gradient(#b6bcc3 0 0) 0 100% / 100% 92.5% no-repeat var(--band);
+  }
+  .live .lead p {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--ph) * 0.303);
+    left: 0;
+    display: grid;
+    align-content: start;
+    width: calc(100% - var(--post));
+    max-width: none;
+    height: calc(var(--ph) * 0.392);
+    margin: 0;
+    padding: calc(var(--ph) * 0.045) clamp(1.25rem, 3vw, 3rem) 0;
+    background: linear-gradient(90deg, #b6bcc3, #d3d8dd 30%, var(--plaster) 65%);
+    font-size: min(var(--s) * 0.036, 5.5vw);
+    line-height: 1.36;
+  }
+
+  /* 2. The tall wall */
+  .live .taught,
+  .live .people {
+    display: flex;
+    gap: var(--post);
+    width: auto;
+  }
+  .live .track > :is(.taught, .people) > * {
+    margin-top: calc(var(--rim) + var(--post));
+  }
+  .live .track > .taught {
+    padding: 0 var(--post);
+  }
+  .live .taught ul,
+  .live .pupils {
+    display: flex;
+    gap: var(--post);
+  }
+  .live .say,
+  .live .people > div {
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    width: min(84vw, calc(var(--panel) * 1.05));
+    height: var(--panel);
+    padding: clamp(1.25rem, 3vw, 2.75rem);
+    background: var(--plaster);
+    font-size: min(var(--s) * 0.036, 5.5vw);
+    line-height: 1.45;
+  }
+  .live .taught li {
+    position: relative;
+    z-index: 1;
+    grid-template-rows: auto 1fr;
+    gap: calc(var(--panel) * 0.04);
+    width: calc(var(--panel) * 0.8);
+    height: var(--panel);
+    padding: calc(var(--panel) * 0.06) 0;
+    background: none;
+    font-size: calc(var(--panel) * 0.085);
+  }
+  .live .taught li span {
+    order: -1;
+    min-height: 0;
+    white-space: nowrap;
+  }
+  .live .taught li::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: inherit;
+    height: inherit;
+    background: var(--plaster);
+    transform-origin: 0 50%;
+  }
+  .live .taught li:nth-child(even)::before {
+    background: #dfe1dd;
+  }
+  .live .figure {
+    align-self: center;
+    width: calc(var(--panel) * 0.66);
+  }
+  .live .pupils > .photo {
+    z-index: 1;
+    width: var(--panel);
+    height: var(--panel);
+  }
+  .live .pupils img {
+    max-height: none;
+    height: 100%;
+  }
+
+  /* The volunteers, hung in the longest panel */
+  .live .track > .people {
+    z-index: 1;
+    padding-right: var(--post);
+  }
+  .live .people .photo {
+    z-index: 1;
+    width: calc(var(--panel) * 1.9);
+    height: var(--panel);
+  }
+  .live .people > div {
+    align-self: auto;
+    background: var(--cream);
+  }
+  .live .people > div p + p {
+    margin-top: 0.7em;
+  }
+
+  /* 3. The way up. The wall's blue becomes the sky. */
+  .live .track > .climb {
+    width: var(--hill);
+    margin-left: -4px;
+    background: none;
+  }
+  .live .climb::before {
+    content: '';
+    position: absolute;
+    inset: -400vh 0 -100vh;
+    background: linear-gradient(#0b3f73 45%, var(--band) 72%);
+  }
+  .live .climb::after {
+    content: '';
+    position: absolute;
+    top: var(--court);
+    left: -1px;
+    width: calc(var(--s) * 0.42);
+    height: calc(var(--ph) * 0.13);
+    background: linear-gradient(#bdb7ae, #cfcac3 31%, #dedad3);
+    clip-path: polygon(0 0, 30% 45%, 100% 100%, 0 100%);
+  }
+  .live .climb-text {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--s) * (0.07 - var(--cam)));
+    left: calc(var(--s) * 0.3);
+    width: min(80vw, 37rem);
+    margin: 0;
+  }
+  .live .climb-text h2 {
+    font-size: calc(var(--s) * 0.17);
+    white-space: nowrap;
+  }
+  .live .climb-text p {
+    font-size: min(var(--s) * 0.028, 5.2vw);
+    line-height: 1.45;
+  }
+  .live .range {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    overflow: visible;
+    container-type: normal;
+  }
+  .live .range svg {
+    width: 100%;
+    overflow: visible;
+    transform: none;
+  }
+  .live :is(.ground, .deep) {
+    fill: #dedad3;
+  }
+  .live .trail {
+    stroke-width: 2.6;
+  }
+  .live .at {
+    display: none;
+  }
+  .live .place > g {
+    transform: scale(calc(var(--s) / 520px / var(--scale, 3)));
+  }
+  .live .place text {
+    font-size: 30px;
+  }
+  .live .place :is(path, text) {
+    transform: translateY(var(--above, -58px));
+  }
+  .live .clouds {
+    display: inline;
+    fill: #2069ad;
+  }
+  .live .climb-read {
+    position: static;
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  .live .climb-read :is(label, input) {
+    display: none;
+  }
+  .live .climb-read output {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--s) * 0.05);
+    left: 0;
+    display: grid;
+    width: max-content;
+    font-size: clamp(1rem, calc(var(--s) * 0.024), 1.35rem);
+    line-height: 1.2;
+  }
+  .live .climb-read output span:last-child {
+    order: -1;
+    margin-bottom: 0.6rem;
+  }
+  .live .climb-read output b {
+    font-size: calc(var(--s) * 0.075);
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+  .live .climb-read output span:last-child b {
+    font-size: calc(var(--s) * 0.19);
+  }
+  .live .note {
+    position: absolute;
+    z-index: 1;
+    width: min(100vw - 2.5rem, 34rem);
+    color: var(--ink);
+  }
+  .live .note :focus-visible {
+    outline-color: var(--ink);
+  }
+  .live :is(.player, .kickball, .condor) {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    display: block;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .live .condor {
+    z-index: 0;
+    width: calc(var(--s) * 0.2);
+    fill: #0a2440;
+  }
+
+  /* 4. The town opens in a painted circle */
+  .live .scene {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    max-height: none;
+    clip-path: circle(0);
+  }
+  .live .depth {
+    --wide: max(100vw, var(--s) * 1.5);
+    position: absolute;
+    top: calc((var(--s) - var(--wide) * 1067 / 1600) * 0.7);
+    left: calc((100vw - var(--wide)) / 2);
+    width: var(--wide);
+    margin: 0;
+    transform-origin: 60% 60%;
+  }
+  .live .iris {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100px;
+    height: 100px;
+    border: 5px solid #d8627c;
+    border-radius: 50%;
+    transform: scale(0);
+    pointer-events: none;
+  }
+}
+@media screen and (min-width: 56rem) {
+  .live {
+    --ph: calc(var(--s) * 0.86);
+    --cam: 0.05;
+    --hill: calc(var(--s) * 4.3);
+    --title: calc(var(--s) * 0.165);
+    --above: -95px;
+  }
+  .live .lead {
+    width: calc(var(--s) * 1.05);
+  }
+  .live .hero h1 {
+    --title: min(11.4vw, var(--s) * 0.215);
+    left: calc(var(--side) * 0.6);
+  }
+  .live .hero h1 span {
+    display: inline-block;
+  }
+}
+/* The wall is painted a step ahead of him. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .live.moving .taught li:not(.in)::before {
+    transform: scaleX(0);
+  }
+  .live.moving .taught li:not(.in) span {
+    color: #fff;
+  }
+  .live .taught li.in::before {
+    animation: across 0.6s cubic-bezier(0.5, 0, 0.3, 1) backwards;
+  }
+}
