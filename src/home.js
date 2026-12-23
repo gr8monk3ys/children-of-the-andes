@@ -6,7 +6,7 @@ const slider = document.querySelector('#km')
 const section = document.querySelector('.climb')
 const walker = section.querySelector('.at')
 const walked = section.querySelector('#walked rect')
-const legs = section.querySelectorAll('.limb')
+const legs = section.querySelectorAll('.step')
 const [kmText, mText] = section.querySelectorAll('[data-km], [data-m]')
 const format = new Intl.NumberFormat(document.documentElement.lang === 'es' ? 'es-PE' : 'en-US', { useGrouping: document.documentElement.lang !== 'es' })
 const townText = mText.textContent

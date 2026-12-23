@@ -89,7 +89,7 @@ export function figure(name) {
 export const FIGURE_NAMES = Object.keys(FIGURES)
 
 /** Painted clouds for the sky above the climb. */
-export const clouds = () => `<svg class="clouds" viewBox="0 0 1200 400" aria-hidden="true" focusable="false"><path d="M150 60h70a13 13 0 0 1 0 26h-112a11 11 0 0 1 0-22h14a24 24 0 0 1 28-4zM470-40h90a15 15 0 0 1 0 30h-150a12 12 0 0 1 0-24h22a28 28 0 0 1 38-6zM905-95h64a12 12 0 0 1 0 24h-120a10 10 0 0 1 0-20h20a24 24 0 0 1 36-4z"/></svg>`
+export const clouds = () => `<path class="clouds" d="M330 72h44a8 8 0 0 1 0 16h-72a7 7 0 0 1 0-14h10a15 15 0 0 1 18-2zM585-62h58a9 9 0 0 1 0 18h-96a7 7 0 0 1 0-14h14a18 18 0 0 1 24-4zM880-20h40a7 7 0 0 1 0 14h-76a6 6 0 0 1 0-12h13a15 15 0 0 1 23-2z"/>`
 
 /** The footballer who leaves his circle on the schoolyard wall, and his ball. wall.js moves them. */
 export const player = () => `<svg class="player painted" viewBox="-80 -90 160 180" aria-hidden="true" focusable="false">${playerMarkup(KICK)}</svg>
@@ -103,7 +103,7 @@ export const home = () => `<svg class="landing painted" viewBox="0 0 200 200" ar
           </svg>`
 
 /** The person who walks up from Lima. Their feet are at 0,0. */
-export const walker = () => `<g class="walker"><path class="pack" d="M-15-41h9v20h-9z"/><circle cx="2" cy="-52" r="7"/><path d="M-6-43H7l-2 24h-10z"/><path class="limb one" d="M0-20V-3"/><path class="limb two" d="M0-20V-3"/></g>`
+export const walker = () => `<g class="walker"><path class="pack" d="M-15-41h9v20h-9z"/><circle cx="2" cy="-52" r="7"/><path d="M-6-43H7l-2 24h-10z"/><path class="step" d="M0-20V-3"/><path class="step" d="M0-20V-3"/></g>`
 
 /** A condor that crosses the sky while he climbs. */
 export const condor = () => `<div class="condor" aria-hidden="true"><svg viewBox="0 0 160 60" focusable="false"><path d="M80 34c-16-14-42-22-78-14l9 3-7 3 11 2-5 4 13 0-3 5c20-4 34 0 46 7l-4 9 11-4 7 5 7-5 11 4-4-9c12-7 26-11 46-7l-3-5 13 0-5-4 11-2-7-3 9-3c-36-8-62 0-78 14z"/></svg></div>`

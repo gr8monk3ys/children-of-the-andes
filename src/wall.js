@@ -75,7 +75,7 @@ function measure() {
     right: width - (1200 - town) * scale,
     lift: s * parseFloat(getComputedStyle(stage).getPropertyValue('--cam')),
     offsets: titles.map((title) => title.parentElement.closest('section').offsetLeft + title.offsetLeft),
-    readWidth: read.offsetWidth,
+    title: climb.querySelector('h2').offsetWidth + s * 0.42,
   }
   m.pan = m.end / PACE
   m.open = s * 0.95
@@ -84,7 +84,7 @@ function measure() {
   range.style.top = `${m.feet - 376 * scale}px`
   drawing.style.setProperty('--scale', String(scale))
   const townY = m.feet - 376 * scale + groundAt(town) * scale
-  note.style.left = `${town * scale - Math.min(width * 0.72, 560)}px`
+  note.style.left = `${range.offsetWidth - width + Math.max(20, m.right - 560)}px`
   note.style.top = `${townY + s * 0.115}px`
   player.style.width = `${160 * m.unit}px`
   ball.style.width = `${24 * m.unit}px`
@@ -112,10 +112,12 @@ function draw(scrolled) {
   const jump = clamp(scrolled / (m.s * 0.42))
   const landed = ease(jump)
   const slope = (under(at + 30) - under(at - 30)) / 60
-  const pace = clamp(Math.abs(speed) / 5)
+  const pace = along < 1 ? clamp(Math.abs(speed) / 5) : 0
   const turn = ((at - m.left) / (m.unit * 150)) * Math.PI * 2
   const moving = mix(STAND, run(turn, clamp(-slope, 0, 1)), pace)
-  const pose = mix(KICK, moving, landed)
+  // Once, soon after the page opens, he swings his leg: he is not just paint.
+  const swing = Math.sin(clamp((performance.now() - 1500) / 900) * Math.PI)
+  const pose = mix({ ...KICK, legB: KICK.legB - 46 * swing, kneeB: 50 * swing, armB: KICK.armB + 30 * swing }, moving, landed)
   const body = shapes(pose)
   const small = (1.5 * m.size) / m.unit
   const grow = between(small, 1, landed)
@@ -146,9 +148,9 @@ function draw(scrolled) {
     title.style.translate = `${((m.offsets[i] - cam) * 0.14).toFixed(1)}px`
   })
 
-  // The numbers wait at the edge of the sky and stay with him up the hill.
+  // The numbers follow the title into the sky, then stay with him up the hill.
   const margin = m.narrow ? 20 : m.width * 0.05
-  read.style.transform = `translate3d(${Math.max(cam + m.width - margin - m.readWidth - m.climb, m.width * 0.62)}px, ${-camY}px, 0)`
+  read.style.transform = `translate3d(${Math.max(cam + margin - m.climb, m.title)}px, ${-camY}px, 0)`
   const km = clamp(((at - m.climb) / m.scale - lima) / (town - lima)) * TOWN_KM
   if (Math.abs(km - Number(slider.value)) >= 0.1 || (along === 1 && Number(slider.value) !== TOWN_KM)) {
     slider.value = String(km)
@@ -161,7 +163,7 @@ function draw(scrolled) {
 
   // The town opens in a circle around him.
   const open = clamp((scrolled - m.pan) / m.open)
-  const hipY = m.s * 0.73 - 30 * m.unit
+  const hipY = y
   const corner = Math.hypot(Math.max(m.right, m.width - m.right), Math.max(hipY, m.s - hipY)) + 40
   const radiusNow = open === 0 ? 0 : between(m.unit * 40, corner * 1.12, open ** 2.2) * clamp(open * 9)
   scene.style.clipPath = `circle(${radiusNow.toFixed(1)}px at ${m.right.toFixed(1)}px ${hipY.toFixed(1)}px)`
@@ -192,7 +194,7 @@ function tick(now) {
   else facing = Math.sign(facing) * Math.max(Math.abs(facing), Math.min(1, Math.abs(facing) + 0.1 * passed))
   if (Math.abs(facing) < 0.08) facing = 0.08 * Math.sign(step || facing)
   draw(shown)
-  if (shown !== goal || Math.abs(speed) > 0.02 || Math.abs(Math.abs(facing) - 1) > 0.02) frame = requestAnimationFrame(tick)
+  if (now < 2500 || shown !== goal || Math.abs(speed) > 0.02 || Math.abs(Math.abs(facing) - 1) > 0.02) frame = requestAnimationFrame(tick)
   else speed = 0
 }
 

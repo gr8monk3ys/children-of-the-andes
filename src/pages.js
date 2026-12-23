@@ -99,10 +99,10 @@ function climb(t) {
           <h2 id="climb-title" data-sky>${c.title}</h2>
           <p>${c.text}</p>
         </div>
-        ${clouds()}
         <div class="range">
           <svg viewBox="0 0 ${WIDTH} ${HEIGHT}" data-lima="${x(0).toFixed(1)}" data-town="${x(TOWN_KM).toFixed(1)}" aria-hidden="true" focusable="false">
             <clipPath id="walked"><rect width="${x(TOWN_KM).toFixed(1)}" height="${HEIGHT}"/></clipPath>
+            ${clouds()}
             <rect class="deep" y="${HEIGHT - 1}" width="${WIDTH}" height="900"/>
             <path class="ground" d="${groundPath(profile)}"/>
             <path class="trail" clip-path="url(#walked)" d="${trailPath(profile)}"/>
